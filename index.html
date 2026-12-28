@@ -312,23 +312,108 @@
       display: flex;
     }
 
-    /* Hero Beranda */
+    /* Hero Beranda (Profesional) */
     .hero-card {
-      background: linear-gradient(135deg, #4E6652 0%, #6B7F6E 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4E6652 0%, #3E5341 100%);
       color: #FFFFFF;
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
 
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      right: -36px;
+      top: -42px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 230, 201, 0.22) 0%, rgba(246, 230, 201, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hero-greeting {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F6E6C9;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
     .hero-card h2 {
-      font-size: 1.25rem;
+      font-size: 1.38rem;
+      letter-spacing: 0.02em;
       margin-bottom: 4px;
     }
 
     .hero-card p {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
       opacity: 0.92;
+      max-width: 440px;
+    }
+
+    .hero-clock-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 92px;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-clock-time {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #F6E6C9;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-clock-tz {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .hero-clock-city {
+      font-size: 0.64rem;
+      opacity: 0.78;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
     }
 
     /* Quick Actions */
@@ -346,39 +431,203 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       color: var(--text-primary);
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: var(--paper-shadow);
-      transition: transform 0.12s ease;
+      transition: transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    .qa-btn:hover {
+      border-color: rgba(176, 141, 87, 0.38);
     }
 
     .qa-btn:active {
       transform: translateY(2px);
     }
 
+    .qa-sub {
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
     .qa-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      background: linear-gradient(145deg, var(--surface-soft), rgba(78, 102, 82, 0.1));
+      background: linear-gradient(145deg, var(--surface-soft), rgba(78, 102, 82, 0.12));
+      border: 1px solid rgba(176, 141, 87, 0.22);
       color: var(--sage);
       display: grid;
       place-items: center;
-      border: 1px solid var(--border);
+      margin-bottom: 2px;
       transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .qa-btn:hover .qa-icon {
       background: var(--sage);
+      border-color: var(--sage);
       color: #FFFFFF;
       transform: translateY(-1px);
     }
 
     [data-theme="dark"] .qa-icon {
       background: linear-gradient(145deg, var(--surface-soft), rgba(108, 139, 113, 0.18));
+      color: var(--gold);
+      border-color: rgba(212, 175, 106, 0.26);
+    }
+
+    /* Ringkasan KPI Beranda */
+    .home-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .home-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 10px;
+      text-align: center;
+      box-shadow: var(--paper-shadow);
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .home-kpi:hover {
+      border-color: rgba(176, 141, 87, 0.4);
+    }
+
+    .home-kpi:active {
+      transform: translateY(1px);
+    }
+
+    .home-kpi-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .home-kpi-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--sage);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-theme="dark"] .home-kpi-val {
+      color: var(--gold);
+    }
+
+    .home-kpi-sub {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .home-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+      }
+    }
+
+    .home-card-kicker {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    [data-theme="dark"] .home-card-kicker {
+      color: var(--gold);
+    }
+
+    .home-prayer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .home-prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .home-prayer-cell {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .home-prayer-cell .hp-name {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .home-prayer-cell .hp-time {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-prayer-cell.is-next {
+      background: linear-gradient(135deg, rgba(78, 102, 82, 0.14), rgba(176, 141, 87, 0.18));
+      border-color: rgba(176, 141, 87, 0.55);
+    }
+
+    .home-prayer-cell.is-next .hp-name,
+    .home-prayer-cell.is-next .hp-time {
+      color: var(--sage);
+    }
+
+    [data-theme="dark"] .home-prayer-cell.is-next {
+      background: linear-gradient(135deg, rgba(108, 139, 113, 0.25), rgba(212, 175, 106, 0.18));
+      border-color: rgba(212, 175, 106, 0.5);
+    }
+
+    [data-theme="dark"] .home-prayer-cell.is-next .hp-name,
+    [data-theme="dark"] .home-prayer-cell.is-next .hp-time {
+      color: var(--gold);
+    }
+
+    .home-doa-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     /* Card */
@@ -387,7 +636,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--paper-shadow);
     }
 
     .card h2 {
@@ -399,6 +648,10 @@
       font-size: 0.92rem;
       margin-bottom: 6px;
       color: var(--sage);
+    }
+
+    [data-theme="dark"] .card h3 {
+      color: var(--gold);
     }
 
     .muted {
@@ -422,22 +675,25 @@
 
     /* Tanggal Hero & Kartu Pelengkap Beranda */
     .hero-date {
-      margin-top: 10px;
-      padding-top: 8px;
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.18);
       font-size: 0.74rem;
-      opacity: 0.92;
+      opacity: 0.94;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .daily-quote-card {
+      position: relative;
       border-left: 4px solid var(--gold);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       overflow: hidden;
     }
 
@@ -450,9 +706,9 @@
 
     .daily-quote-head h3 {
       margin-bottom: 0;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: var(--gold-dark);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
@@ -467,14 +723,24 @@
     }
 
     .quote-refresh-btn {
+      width: 28px;
+      height: 28px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
-      color: var(--text-muted);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      color: var(--text-primary);
+      border-radius: 50%;
+      padding: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
       cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .quote-refresh-btn:hover {
+      background: var(--sage);
+      color: #FFFFFF;
     }
 
     .quote-slider-viewport {
@@ -496,16 +762,20 @@
     }
 
     .daily-quote-text {
-      font-size: 0.86rem;
-      line-height: 1.55;
+      font-size: 0.9rem;
+      line-height: 1.62;
       font-style: italic;
       color: var(--text-primary);
     }
 
     .daily-quote-source {
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--sage);
+    }
+
+    [data-theme="dark"] .daily-quote-source {
+      color: var(--gold);
     }
 
     .quote-dots {
@@ -538,6 +808,15 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease;
+    }
+
+    .resume-quran-card:hover {
+      border-color: rgba(176, 141, 87, 0.45);
     }
 
     .resume-quran-info {
@@ -548,18 +827,25 @@
     }
 
     .resume-quran-badge {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      background: var(--surface-soft);
+      background: linear-gradient(135deg, rgba(78, 102, 82, 0.14), rgba(176, 141, 87, 0.14));
+      border: 1px solid rgba(176, 141, 87, 0.28);
       color: var(--sage);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
+    [data-theme="dark"] .resume-quran-badge {
+      color: var(--gold);
+      background: linear-gradient(135deg, rgba(108, 139, 113, 0.22), rgba(212, 175, 106, 0.16));
+      border-color: rgba(212, 175, 106, 0.32);
+    }
+
     .resume-quran-title {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -570,22 +856,30 @@
     }
 
     .resume-quran-cta {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--sage);
-      background: var(--surface-soft);
-      padding: 6px 12px;
+      color: #FFFFFF;
+      background: var(--sage);
+      padding: 6px 11px;
       border-radius: 999px;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+    }
+
+    .shortcut-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 10px;
+      display: block;
     }
 
     .shortcut-chips {
       display: flex;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 6px;
       flex-wrap: wrap;
     }
 
@@ -598,6 +892,40 @@
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    [data-theme="dark"] .chip-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    @media (max-width: 480px) {
+      .hero-card {
+        padding: 16px;
+      }
+
+      .hero-clock-box {
+        min-width: 78px;
+        padding: 8px 10px;
+      }
+
+      .hero-clock-time {
+        font-size: 1.18rem;
+      }
+
+      .home-kpi-val {
+        font-size: 0.92rem;
+      }
+
+      .qa-sub {
+        display: none;
+      }
     }
 
     /* QURAN */
@@ -622,12 +950,110 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
       cursor: pointer;
       box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .surah-item.is-last-read {
+      border-color: rgba(176, 141, 87, 0.6);
+      border-left: 4px solid var(--gold);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(176, 141, 87, 0.08) 100%);
+    }
+
+    [data-theme="dark"] .surah-item.is-last-read {
+      border-color: rgba(212, 175, 106, 0.55);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(212, 175, 106, 0.12) 100%);
+    }
+
+    .surah-last-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: rgba(176, 141, 87, 0.14);
+      border: 1px solid rgba(176, 141, 87, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    [data-theme="dark"] .surah-last-pill {
+      color: var(--gold);
+      background: rgba(212, 175, 106, 0.16);
+      border-color: rgba(212, 175, 106, 0.38);
+    }
+
+    .quran-last-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #4E6652 0%, #3E5341 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+      box-shadow: var(--paper-shadow);
+    }
+
+    .quran-last-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .quran-last-banner-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F6E6C9;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .quran-last-banner-kicker {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #F6E6C9;
+    }
+
+    .quran-last-banner-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .quran-last-banner-sub {
+      font-size: 0.72rem;
+      opacity: 0.88;
+    }
+
+    .quran-last-banner-cta {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .surah-item-left {
@@ -797,9 +1223,43 @@
       cursor: pointer;
     }
 
+    .verse-card.is-bookmarked {
+      border-color: rgba(176, 141, 87, 0.65);
+      border-left: 4px solid var(--gold);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(176, 141, 87, 0.07) 100%);
+    }
+
+    [data-theme="dark"] .verse-card.is-bookmarked {
+      border-color: rgba(212, 175, 106, 0.58);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(212, 175, 106, 0.11) 100%);
+    }
+
+    .verse-badge.is-bookmarked {
+      color: var(--gold-dark);
+      background: rgba(176, 141, 87, 0.16);
+      border: 1px solid rgba(176, 141, 87, 0.35);
+    }
+
+    [data-theme="dark"] .verse-badge.is-bookmarked {
+      color: var(--gold);
+      background: rgba(212, 175, 106, 0.18);
+      border-color: rgba(212, 175, 106, 0.4);
+    }
+
     .verse-mini-btn.playing {
       background: var(--sage);
       color: #FFFFFF;
+    }
+
+    .verse-mini-btn.bookmarked {
+      background: rgba(176, 141, 87, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    [data-theme="dark"] .verse-mini-btn.bookmarked {
+      background: rgba(212, 175, 106, 0.22);
+      color: var(--gold);
     }
 
     .verse-arab {
@@ -865,7 +1325,7 @@
       color: var(--sage);
     }
 
-    /* === PERSIAPAN RAMADHAN === */
+    /* === PERSIAPAN RAMADHAN (DASHBOARD PROFESIONAL) === */
     .ramadhan-hero {
       background: linear-gradient(135deg, #4E6652 0%, #3E5341 100%);
       color: #FFFFFF;
@@ -875,11 +1335,60 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .ramadhan-hero-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ramadhan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #F6E6C9;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .ramadhan-hero-main h2 {
+      font-size: 1.24rem;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .ramadhan-hero-main p {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      opacity: 0.92;
+      margin: 0;
+    }
+
+    .ramadhan-hero-note {
+      font-size: 0.68rem;
+      opacity: 0.78;
+      margin-top: 6px;
+    }
+
+    .ramadhan-stat-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 92px;
+      flex-shrink: 0;
     }
 
     .ramadhan-countdown-num {
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 800;
       line-height: 1;
       color: #F6E6C9;
@@ -887,9 +1396,169 @@
     }
 
     .ramadhan-countdown-label {
-      font-size: 0.72rem;
-      opacity: 0.9;
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.92;
       margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ramadhan-countdown-sub {
+      font-size: 0.64rem;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .ramadhan-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ramadhan-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--paper-shadow);
+    }
+
+    .ramadhan-kpi-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .ramadhan-kpi-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--sage);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .ramadhan-kpi-val {
+      color: var(--gold);
+    }
+
+    .ramadhan-kpi-val.is-warn {
+      color: #B8652B;
+    }
+
+    [data-theme="dark"] .ramadhan-kpi-val.is-warn {
+      color: #F0B27A;
+    }
+
+    .ramadhan-kpi-sub {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ramadhan-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .ramadhan-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ramadhan-card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(78, 102, 82, 0.14), rgba(176, 141, 87, 0.14));
+      border: 1px solid rgba(176, 141, 87, 0.28);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .ramadhan-card-icon {
+      color: var(--gold);
+      background: linear-gradient(135deg, rgba(108, 139, 113, 0.22), rgba(212, 175, 106, 0.16));
+      border-color: rgba(212, 175, 106, 0.32);
+    }
+
+    .ramadhan-card-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .ramadhan-card-desc {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .ramadhan-times-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--paper-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ramadhan-times-list {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ramadhan-time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .ramadhan-time-pill strong {
+      color: var(--sage);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .ramadhan-time-pill strong {
+      color: var(--gold);
+    }
+
+    .ramadhan-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .ramadhan-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+      }
     }
 
     .qadha-controls {
@@ -923,6 +1592,7 @@
       place-items: center;
       cursor: pointer;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .qadha-btn:active {
@@ -931,12 +1601,16 @@
     }
 
     .qadha-value {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 800;
       min-width: 36px;
       text-align: center;
       color: var(--sage);
       font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .qadha-value {
+      color: var(--gold);
     }
 
     .qadha-done-btn {
@@ -949,20 +1623,227 @@
       padding: 9px 14px;
       cursor: pointer;
       white-space: nowrap;
+      transition: opacity 0.15s ease, background 0.15s ease;
     }
 
-    .qadha-done-btn:active {
+    .qadha-done-btn:active:not(:disabled) {
       opacity: 0.88;
     }
 
+    .qadha-done-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      background: var(--text-muted);
+    }
+
     .qadha-meta {
-      margin-top: 8px;
-      font-size: 0.78rem;
+      margin-top: 10px;
+      font-size: 0.76rem;
       color: var(--text-muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 6px;
+    }
+
+    .qadha-status-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      background: var(--surface-soft);
+      border-left: 3px solid var(--sage);
+      color: var(--text-primary);
+    }
+
+    .qadha-status-box.is-warn {
+      border-left-color: #C97A36;
+      background: rgba(201, 122, 54, 0.1);
+    }
+
+    .qadha-sub-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ramadhan-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--gold-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .ramadhan-link-btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .ramadhan-link-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    [data-theme="dark"] .ramadhan-link-btn {
+      color: var(--gold);
+    }
+
+    .ramadhan-seg {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .ramadhan-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .ramadhan-seg-btn.active {
+      background: var(--surface);
+      color: var(--sage);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] .ramadhan-seg-btn.active {
+      color: var(--gold);
+    }
+
+    .zakat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .zakat-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .zakat-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .zakat-result-detail {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .zakat-result-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--sage);
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .zakat-result-val {
+      color: var(--gold);
+    }
+
+    .zakat-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .khatam-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .khatam-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .khatam-pill.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .khatam-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #141916;
+    }
+
+    .khatam-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .khatam-stat {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .khatam-stat-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--sage);
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .khatam-stat-val {
+      color: var(--gold);
+    }
+
+    .khatam-stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .check-list {
@@ -977,11 +1858,11 @@
       align-items: center;
       gap: 10px;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       cursor: pointer;
-      transition: background 0.2s ease, opacity 0.2s ease;
+      transition: background 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
     }
 
     .check-item input[type="checkbox"] {
@@ -992,15 +1873,106 @@
       flex-shrink: 0;
     }
 
-    .check-item span {
+    .check-item-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .check-item-label {
       font-size: 0.84rem;
       color: var(--text-primary);
       line-height: 1.4;
     }
 
-    .check-item.checked span {
+    .check-item.checked .check-item-label {
       text-decoration: line-through;
       color: var(--text-muted);
+    }
+
+    .check-cat-pill {
+      align-self: flex-start;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: rgba(78, 102, 82, 0.1);
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+
+    [data-theme="dark"] .check-cat-pill {
+      color: var(--gold);
+      background: rgba(212, 175, 106, 0.14);
+    }
+
+    .check-del-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-del-btn:hover {
+      background: rgba(180, 60, 60, 0.12);
+      color: #b43c3c;
+    }
+
+    .prep-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .prep-add-row .input-field {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .prep-pct-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sage);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .prep-pct-badge {
+      color: var(--gold);
+    }
+
+    .prep-complete-banner {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: rgba(78, 102, 82, 0.12);
+      border: 1px solid rgba(78, 102, 82, 0.22);
+    }
+
+    [data-theme="dark"] .prep-complete-banner {
+      color: var(--gold);
+      background: rgba(212, 175, 106, 0.12);
+      border-color: rgba(212, 175, 106, 0.28);
     }
 
     .progress-bar-wrap {
@@ -1018,38 +1990,58 @@
       transition: width 0.3s ease;
     }
 
-    .zakat-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .zakat-label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .zakat-result {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border-left: 4px solid var(--gold);
+    .ramadhan-shortcut-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--paper-shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.12s ease;
     }
 
-    .zakat-result-val {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--sage);
-      font-variant-numeric: tabular-nums;
+    .ramadhan-shortcut-card:hover {
+      border-color: rgba(176, 141, 87, 0.45);
+    }
+
+    .ramadhan-shortcut-card:active {
+      transform: translateY(1px);
+    }
+
+    .ramadhan-shortcut-cta {
+      border: none;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .ramadhan-hero {
+        padding: 15px 16px;
+      }
+
+      .ramadhan-stat-box {
+        min-width: 78px;
+        padding: 8px 10px;
+      }
+
+      .ramadhan-kpi-val {
+        font-size: 0.96rem;
+      }
+
+      .ramadhan-card-head {
+        flex-wrap: wrap;
+      }
     }
 
     /* === KUMPULAN DOA (PROFESIONAL: HERO + FILTER KATEGORI + FAVORIT + PAGING) === */
@@ -2205,11 +3197,21 @@
           </div>
         </div>
 
-        <!-- TAB: BERANDA -->
+        <!-- TAB: BERANDA (DASHBOARD PROFESIONAL) -->
         <section class="tab-panel active" id="tab-beranda">
           <div class="hero-card">
-            <h2>Sajadah</h2>
-            <p>Kuatkan niat, jaga istiqamah—jadikan hari ini lebih dekat kepada-Nya.</p>
+            <div class="hero-top">
+              <div class="hero-main">
+                <span class="hero-greeting" id="hero-greeting">Assalamu'alaikum</span>
+                <h2>Sajadah</h2>
+                <p>Kuatkan niat, jaga istiqamah, jadikan hari ini lebih dekat kepada-Nya.</p>
+              </div>
+              <div class="hero-clock-box" aria-live="polite">
+                <div class="hero-clock-time" id="hero-clock-time">--:--</div>
+                <div class="hero-clock-tz" id="hero-clock-tz">WITA</div>
+                <div class="hero-clock-city" id="hero-clock-city">Banjarbaru</div>
+              </div>
+            </div>
             <div class="hero-date">
               <span id="hero-date-masehi">Memuat tanggal...</span>
               <span>•</span>
@@ -2217,7 +3219,7 @@
             </div>
           </div>
 
-          <!-- Quick Actions (Ikon Tentang diganti Kumpulan Doa) -->
+          <!-- Quick Actions -->
           <div class="quick-actions">
             <button class="qa-btn" data-tab-jump="quran" type="button">
               <div class="qa-icon">
@@ -2231,6 +3233,7 @@
                 </svg>
               </div>
               <span>Al-Qur'an</span>
+              <span class="qa-sub">114 Surah</span>
             </button>
             <button class="qa-btn" data-tab-jump="sholat" type="button">
               <div class="qa-icon">
@@ -2241,6 +3244,7 @@
                 </svg>
               </div>
               <span>Sholat</span>
+              <span class="qa-sub">Jadwal</span>
             </button>
             <button class="qa-btn" data-tab-jump="ramadhan" type="button">
               <div class="qa-icon">
@@ -2249,6 +3253,7 @@
                 </svg>
               </div>
               <span>Ramadhan</span>
+              <span class="qa-sub">1448 H</span>
             </button>
             <button class="qa-btn" data-tab-jump="doa" type="button">
               <div class="qa-icon">
@@ -2260,35 +3265,80 @@
                 </svg>
               </div>
               <span>Kumpul Doa</span>
+              <span class="qa-sub">227 Doa</span>
             </button>
           </div>
 
-          <!-- Kartu Lanjutkan Membaca Al-Qur'an -->
-          <div class="card">
-            <div class="resume-quran-card" id="resume-quran-btn">
-              <div class="resume-quran-info">
-                <div class="resume-quran-badge">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5z"/>
-                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5z"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="resume-quran-title" id="resume-quran-title">Mulai Baca Al-Qur'an</div>
-                  <div class="resume-quran-sub" id="resume-quran-sub">Pilih surah pilihan di bawah</div>
-                </div>
-              </div>
-              <span class="resume-quran-cta" id="resume-quran-cta" aria-label="Lanjut Baca Al-Qur'an" title="Lanjut Baca Al-Qur'an">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"/>
-                </svg>
-              </span>
+          <!-- Ringkasan Ibadah Hari Ini (3 KPI Mini-Card) -->
+          <div class="home-kpi-grid">
+            <div class="home-kpi" data-tab-jump="sholat" role="button" tabindex="0">
+              <div class="home-kpi-label">Sholat Berikutnya</div>
+              <div class="home-kpi-val" id="home-kpi-prayer">--</div>
+              <div class="home-kpi-sub" id="home-kpi-prayer-time">--:--</div>
             </div>
-            <div class="shortcut-chips">
-              <button class="chip-btn" type="button" data-surah="67">Al-Mulk</button>
-              <button class="chip-btn" type="button" data-surah="36">Yasin</button>
-              <button class="chip-btn" type="button" data-surah="18">Al-Kahfi</button>
-              <button class="chip-btn" type="button" data-surah="56">Al-Waqi'ah</button>
+            <div class="home-kpi" data-tab-jump="ramadhan" role="button" tabindex="0">
+              <div class="home-kpi-label">Ramadhan</div>
+              <div class="home-kpi-val" id="home-kpi-ramadhan">--</div>
+              <div class="home-kpi-sub" id="home-kpi-ramadhan-sub">1448 H</div>
+            </div>
+            <div class="home-kpi" data-tab-jump="ramadhan" role="button" tabindex="0">
+              <div class="home-kpi-label">Persiapan</div>
+              <div class="home-kpi-val" id="home-kpi-prep">0%</div>
+              <div class="home-kpi-sub" id="home-kpi-prep-sub">0 / 6 siap</div>
+            </div>
+          </div>
+
+          <!-- Grid 2 Kolom Desktop: Tilawah & Jadwal Sholat Ringkas -->
+          <div class="home-grid-2">
+            <!-- Kartu Lanjutkan Membaca Al-Qur'an -->
+            <div class="card">
+              <span class="home-card-kicker">Tilawah Terakhir</span>
+              <div class="resume-quran-card" id="resume-quran-btn">
+                <div class="resume-quran-info">
+                  <div class="resume-quran-badge">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5z"/>
+                      <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5z"/>
+                    </svg>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="resume-quran-title" id="resume-quran-title">Mulai Baca Al-Qur'an</div>
+                    <div class="resume-quran-sub" id="resume-quran-sub">Pilih surah pilihan di bawah</div>
+                  </div>
+                </div>
+                <span class="resume-quran-cta" id="resume-quran-cta" aria-label="Lanjut Baca Al-Qur'an" title="Lanjut Baca Al-Qur'an">
+                  <span>Buka</span>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </span>
+              </div>
+              <span class="shortcut-label">Surah Pilihan</span>
+              <div class="shortcut-chips">
+                <button class="chip-btn" type="button" data-surah="67">Al-Mulk</button>
+                <button class="chip-btn" type="button" data-surah="36">Yasin</button>
+                <button class="chip-btn" type="button" data-surah="18">Al-Kahfi</button>
+                <button class="chip-btn" type="button" data-surah="56">Al-Waqi'ah</button>
+              </div>
+            </div>
+
+            <!-- Jadwal Sholat Ringkas Hari Ini -->
+            <div class="card">
+              <div class="home-prayer-head">
+                <div>
+                  <span class="home-card-kicker" style="margin-bottom:2px;">Jadwal Hari Ini</span>
+                  <div class="muted small" id="home-prayer-city" style="margin:0;">Banjarbaru (WITA)</div>
+                </div>
+                <button class="chip-btn" type="button" data-tab-jump="sholat">Lengkap →</button>
+              </div>
+              <div class="home-prayer-grid" id="home-prayer-grid">
+                <div class="home-prayer-cell"><span class="hp-name">Imsak</span><span class="hp-time">--:--</span></div>
+                <div class="home-prayer-cell"><span class="hp-name">Subuh</span><span class="hp-time">--:--</span></div>
+                <div class="home-prayer-cell"><span class="hp-name">Dzuhur</span><span class="hp-time">--:--</span></div>
+                <div class="home-prayer-cell"><span class="hp-name">Ashar</span><span class="hp-time">--:--</span></div>
+                <div class="home-prayer-cell"><span class="hp-name">Maghrib</span><span class="hp-time">--:--</span></div>
+                <div class="home-prayer-cell"><span class="hp-name">Isya</span><span class="hp-time">--:--</span></div>
+              </div>
             </div>
           </div>
 
@@ -2297,6 +3347,11 @@
             <div class="daily-quote-head">
               <h3>Inspirasi Harian</h3>
               <div class="quote-nav-btns">
+                <button type="button" class="quote-refresh-btn" id="btn-copy-quote" title="Salin kutipan" aria-label="Salin kutipan">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
                 <button type="button" class="quote-refresh-btn" id="btn-prev-quote" aria-label="Kutipan sebelumnya">‹</button>
                 <button type="button" class="quote-refresh-btn" id="btn-next-quote" aria-label="Kutipan berikutnya">›</button>
               </div>
@@ -2306,6 +3361,25 @@
             </div>
             <div class="quote-dots" id="quote-dots"></div>
           </div>
+
+          <!-- Pintasan Doa Populer -->
+          <div class="card">
+            <div class="home-doa-head">
+              <div>
+                <span class="home-card-kicker" style="margin-bottom:2px;">Doa &amp; Dzikir</span>
+                <div class="muted small" style="margin:0;">Akses cepat kategori doa sehari-hari</div>
+              </div>
+              <button class="chip-btn" type="button" data-tab-jump="doa">Semua Doa →</button>
+            </div>
+            <div class="shortcut-chips" style="margin-top:0;">
+              <button class="chip-btn" type="button" data-home-doa="fav">Favorit</button>
+              <button class="chip-btn" type="button" data-home-doa="tidur">Tidur</button>
+              <button class="chip-btn" type="button" data-home-doa="makan">Makan</button>
+              <button class="chip-btn" type="button" data-home-doa="shalat">Shalat</button>
+              <button class="chip-btn" type="button" data-home-doa="perjalanan">Perjalanan</button>
+              <button class="chip-btn" type="button" data-home-doa="dzikir">Dzikir &amp; Istighfar</button>
+            </div>
+          </div>
         </section>
 
         <!-- TAB: AL-QUR'AN -->
@@ -2313,8 +3387,23 @@
           <div id="quran-list-view">
             <div class="card">
               <h2>Al-Qur'an Digital</h2>
-              <p class="muted" style="margin-bottom:10px;">Baca, dengarkan murottal, mode mushaf, dan salin ayat.</p>
+              <p class="muted" style="margin-bottom:10px;">Baca, dengarkan murottal, mode mushaf, tandai terakhir dibaca, dan salin ayat.</p>
               <input type="text" id="quran-search" class="input-field" placeholder="Cari surah (contoh: Al-Mulk, Yasin)..." />
+            </div>
+            <div id="quran-last-read-banner" class="quran-last-banner hidden" role="button" tabindex="0" aria-label="Lanjutkan surah terakhir dibaca">
+              <div class="quran-last-banner-info">
+                <div class="quran-last-banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                  </svg>
+                </div>
+                <div style="min-width:0;">
+                  <div class="quran-last-banner-kicker">Terakhir Dibaca</div>
+                  <div class="quran-last-banner-title" id="quran-last-banner-title">--</div>
+                  <div class="quran-last-banner-sub" id="quran-last-banner-sub">--</div>
+                </div>
+              </div>
+              <span class="quran-last-banner-cta">Lanjut →</span>
             </div>
             <div id="surah-list" class="surah-list">
               <div class="card muted">Memuat daftar surah...</div>
@@ -2476,67 +3565,268 @@
           <div class="prayer-grid" id="prayer-grid"></div>
         </section>
 
-        <!-- TAB: PERSIAPAN RAMADHAN -->
+        <!-- TAB: PERSIAPAN RAMADHAN (DASHBOARD LENGKAP) -->
         <section class="tab-panel" id="tab-ramadhan">
           <div class="ramadhan-hero">
-            <div>
+            <div class="ramadhan-hero-main">
+              <span class="ramadhan-badge" id="ramadhan-status-badge">1448 H • Perkiraan</span>
               <h2>Persiapan Ramadhan</h2>
-              <p>Menuju 1 Ramadhan 1448 H (perkiraan 18 Feb 2027)</p>
+              <p id="ramadhan-hero-sub">Menuju 1 Ramadhan 1448 H (perkiraan Sen, 8 Feb 2027)</p>
+              <div class="ramadhan-hero-note" id="ramadhan-hero-note">Auto-update harian • Penetapan resmi menunggu sidang isbat Kemenag RI.</div>
             </div>
-            <div style="text-align:right; flex-shrink:0;">
+            <div class="ramadhan-stat-box" aria-live="polite">
               <div class="ramadhan-countdown-num" id="ramadhan-days-left">--</div>
-              <div class="ramadhan-countdown-label">hari lagi</div>
+              <div class="ramadhan-countdown-label" id="ramadhan-countdown-label">hari lagi</div>
+              <div class="ramadhan-countdown-sub" id="ramadhan-countdown-sub">-- minggu</div>
             </div>
           </div>
 
-          <!-- Tracker Qadha Puasa -->
-          <div class="card">
-            <h3>Tracker Qadha Puasa</h3>
-            <p class="muted">Catat sisa hutang puasa tahun lalu agar tenang menyambut Ramadhan.</p>
-            <div class="qadha-controls">
-              <div class="qadha-count-wrap">
-                <button class="qadha-btn" id="btn-qadha-minus" type="button" aria-label="Kurangi">−</button>
-                <span class="qadha-value" id="qadha-value">0</span>
-                <button class="qadha-btn" id="btn-qadha-plus" type="button" aria-label="Tambah">+</button>
-              </div>
-              <button class="qadha-done-btn" id="btn-qadha-done" type="button">Selesai 1 Hari</button>
+          <!-- 3 KPI Mini Ringkasan -->
+          <div class="ramadhan-kpi-grid">
+            <div class="ramadhan-kpi">
+              <div class="ramadhan-kpi-label">Waktu Tersisa</div>
+              <div class="ramadhan-kpi-val" id="kpi-ramadhan-days">--</div>
+              <div class="ramadhan-kpi-sub" id="kpi-ramadhan-weeks">-- minggu</div>
             </div>
-            <div class="qadha-meta">
-              <span id="qadha-status-text">Tidak ada tanggungan puasa.</span>
-              <span id="qadha-paid-text">Sudah dibayar: 0 hari</span>
+            <div class="ramadhan-kpi">
+              <div class="ramadhan-kpi-label">Sisa Qadha</div>
+              <div class="ramadhan-kpi-val" id="kpi-qadha-sisa">0 hari</div>
+              <div class="ramadhan-kpi-sub" id="kpi-qadha-paid">0 dibayar</div>
+            </div>
+            <div class="ramadhan-kpi">
+              <div class="ramadhan-kpi-label">Checklist</div>
+              <div class="ramadhan-kpi-val" id="kpi-prep-pct">0%</div>
+              <div class="ramadhan-kpi-sub" id="kpi-prep-count">0 / 6 siap</div>
+            </div>
+          </div>
+
+          <!-- Waktu Imsak & Maghrib Hari Ini -->
+          <div class="ramadhan-times-card">
+            <div class="ramadhan-times-list">
+              <div class="ramadhan-time-pill">
+                <span>Imsak</span>
+                <strong id="ramadhan-imsak-time">--:--</strong>
+              </div>
+              <div class="ramadhan-time-pill">
+                <span>Maghrib (Buka)</span>
+                <strong id="ramadhan-maghrib-time">--:--</strong>
+              </div>
+              <span class="muted small" id="ramadhan-city-label" style="margin:0;">Memuat kota...</span>
+            </div>
+            <button class="chip-btn" type="button" id="btn-ramadhan-to-sholat">Lihat Jadwal →</button>
+          </div>
+
+          <!-- Grid 2 Kolom Desktop: Tracker Qadha & Kalkulator Zakat/Fidyah -->
+          <div class="ramadhan-grid-2">
+            <!-- Tracker Qadha Puasa -->
+            <div class="card">
+              <div class="ramadhan-card-head">
+                <div class="ramadhan-card-title-wrap">
+                  <div class="ramadhan-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Tracker Qadha Puasa</h3>
+                    <p class="ramadhan-card-desc">Pantau sisa tanggungan puasa tahun lalu hingga lunas.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="qadha-controls">
+                <div class="qadha-count-wrap">
+                  <button class="qadha-btn" id="btn-qadha-minus" type="button" aria-label="Kurangi">−</button>
+                  <span class="qadha-value" id="qadha-value">0</span>
+                  <button class="qadha-btn" id="btn-qadha-plus" type="button" aria-label="Tambah">+</button>
+                </div>
+                <button class="qadha-done-btn" id="btn-qadha-done" type="button">Selesai 1 Hari</button>
+              </div>
+              <div class="progress-bar-wrap" aria-label="Progres pelunasan qadha">
+                <div class="progress-bar-fill" id="qadha-progress-fill"></div>
+              </div>
+              <div class="qadha-meta">
+                <span id="qadha-paid-text">Sudah dibayar: 0 hari</span>
+                <span id="qadha-pct-text" style="font-weight:700;">0% lunas</span>
+              </div>
+              <div class="qadha-status-box" id="qadha-status-text">Alhamdulillah, tidak ada sisa hutang puasa.</div>
+              <div class="qadha-sub-actions">
+                <button class="ramadhan-link-btn" id="btn-qadha-undo" type="button" disabled>↺ Batalkan 1</button>
+                <button class="ramadhan-link-btn" id="btn-qadha-reset" type="button" disabled>Reset</button>
+              </div>
+            </div>
+
+            <!-- Kalkulator Zakat Fitrah & Fidyah -->
+            <div class="card">
+              <div class="ramadhan-card-head">
+                <div class="ramadhan-card-title-wrap">
+                  <div class="ramadhan-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Zakat &amp; Fidyah</h3>
+                    <p class="ramadhan-card-desc">Hitung estimasi dengan rincian transparan.</p>
+                  </div>
+                </div>
+                <div class="ramadhan-seg" role="tablist" aria-label="Pilih kalkulator">
+                  <button class="ramadhan-seg-btn active" type="button" data-calc-tab="fitrah">Fitrah</button>
+                  <button class="ramadhan-seg-btn" type="button" data-calc-tab="fidyah">Fidyah</button>
+                </div>
+              </div>
+
+              <!-- Panel Zakat Fitrah -->
+              <div id="calc-panel-fitrah">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; flex-wrap:wrap;">
+                  <span class="zakat-label" style="margin:0;">Satuan Takaran</span>
+                  <div class="ramadhan-seg" role="group" aria-label="Satuan beras">
+                    <button class="ramadhan-seg-btn active" type="button" data-zakat-unit="kg">2,5 kg</button>
+                    <button class="ramadhan-seg-btn" type="button" data-zakat-unit="liter">3,5 liter</button>
+                  </div>
+                </div>
+                <div class="zakat-row">
+                  <div>
+                    <label class="zakat-label" for="zakat-jiwa">Jumlah Jiwa</label>
+                    <input class="input-field" id="zakat-jiwa" type="number" min="1" value="1" />
+                  </div>
+                  <div>
+                    <label class="zakat-label" id="zakat-beras-label" for="zakat-beras">Harga Beras / kg (Rp)</label>
+                    <input class="input-field" id="zakat-beras" type="number" min="1000" step="500" value="16000" />
+                  </div>
+                </div>
+                <div class="zakat-result">
+                  <div>
+                    <span class="muted small" style="font-weight:700; display:block;">Total Zakat Fitrah</span>
+                    <div class="zakat-result-detail" id="zakat-detail-text">1 jiwa × 2,5 kg = 2,5 kg</div>
+                  </div>
+                  <span class="zakat-result-val" id="zakat-total">Rp 40.000</span>
+                </div>
+                <div class="zakat-footer-row">
+                  <span class="muted small" id="zakat-per-jiwa" style="margin:0;">Rp 40.000 / jiwa</span>
+                  <button class="chip-btn" type="button" id="btn-copy-zakat">Salin Ringkasan</button>
+                </div>
+              </div>
+
+              <!-- Panel Fidyah -->
+              <div id="calc-panel-fidyah" class="hidden">
+                <div class="zakat-row">
+                  <div>
+                    <label class="zakat-label" for="fidyah-hari">Jumlah Hari</label>
+                    <input class="input-field" id="fidyah-hari" type="number" min="0" value="1" />
+                  </div>
+                  <div>
+                    <label class="zakat-label" for="fidyah-harga">Biaya Makan / Hari (Rp)</label>
+                    <input class="input-field" id="fidyah-harga" type="number" min="1000" step="1000" value="35000" />
+                  </div>
+                </div>
+                <div class="zakat-result">
+                  <div>
+                    <span class="muted small" style="font-weight:700; display:block;">Total Estimasi Fidyah</span>
+                    <div class="zakat-result-detail" id="fidyah-detail-text">1 hari × Rp 35.000</div>
+                  </div>
+                  <span class="zakat-result-val" id="fidyah-total">Rp 35.000</span>
+                </div>
+                <div class="zakat-footer-row">
+                  <button class="ramadhan-link-btn" type="button" id="btn-fidyah-sync-qadha" style="padding-left:0;">↺ Ambil dari sisa qadha</button>
+                  <button class="chip-btn" type="button" id="btn-copy-fidyah">Salin Ringkasan</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kalkulator Target Khatam Al-Qur'an -->
+          <div class="card">
+            <div class="ramadhan-card-head">
+              <div class="ramadhan-card-title-wrap">
+                <div class="ramadhan-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Target Khatam Al-Qur'an</h3>
+                  <p class="ramadhan-card-desc">Berdasarkan 604 halaman mushaf standar Utsmani.</p>
+                </div>
+              </div>
+              <button class="chip-btn" type="button" id="btn-khatam-to-quran">Buka Al-Qur'an →</button>
+            </div>
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div>
+                <span class="zakat-label">Target Khatam</span>
+                <div class="khatam-pills" id="khatam-pills" style="margin-top:0;">
+                  <button class="khatam-pill active" type="button" data-khatam="1">1× Khatam</button>
+                  <button class="khatam-pill" type="button" data-khatam="2">2× Khatam</button>
+                  <button class="khatam-pill" type="button" data-khatam="3">3× Khatam</button>
+                </div>
+              </div>
+              <div style="width:116px;">
+                <label class="zakat-label" for="khatam-days">Durasi (hari)</label>
+                <input class="input-field" id="khatam-days" type="number" min="1" max="60" value="30" style="padding:7px 10px; font-size:0.82rem;" />
+              </div>
+            </div>
+            <div class="khatam-stats">
+              <div class="khatam-stat">
+                <div class="khatam-stat-val" id="khatam-per-day">21 hal</div>
+                <div class="khatam-stat-lbl">Per hari</div>
+              </div>
+              <div class="khatam-stat">
+                <div class="khatam-stat-val" id="khatam-per-prayer">4,2 hal</div>
+                <div class="khatam-stat-lbl">Per waktu sholat</div>
+              </div>
+              <div class="khatam-stat">
+                <div class="khatam-stat-val" id="khatam-total-pages">604 hal</div>
+                <div class="khatam-stat-lbl">Total halaman</div>
+              </div>
             </div>
           </div>
 
           <!-- Checklist Persiapan & Kebiasaan -->
           <div class="card">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <h3 style="margin-bottom:0;">Checklist Persiapan</h3>
-              <span class="muted small" id="prep-progress-text" style="margin-top:0; font-weight:700;">0 / 6</span>
+            <div class="ramadhan-card-head">
+              <div class="ramadhan-card-title-wrap">
+                <div class="ramadhan-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Checklist Persiapan</h3>
+                  <p class="ramadhan-card-desc">Tandai progres atau tambahkan target pribadi Anda.</p>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="prep-pct-badge" id="prep-progress-pct">0%</span>
+                <span class="muted small" id="prep-progress-text" style="margin:0; font-weight:700;">0 / 6</span>
+              </div>
             </div>
             <div class="progress-bar-wrap">
               <div class="progress-bar-fill" id="prep-progress-fill"></div>
             </div>
+            <div class="prep-complete-banner hidden" id="prep-complete-banner">Alhamdulillah, seluruh target persiapan sudah terpenuhi!</div>
             <div class="check-list" id="prep-checklist"></div>
+            <form class="prep-add-row" id="prep-add-form" autocomplete="off">
+              <input class="input-field" id="prep-add-input" type="text" maxlength="90" placeholder="Tambah target persiapan baru..." aria-label="Tambah target persiapan" />
+              <button class="qadha-done-btn" type="submit" style="padding:8px 14px;">+ Tambah</button>
+            </form>
+            <div class="qadha-sub-actions">
+              <button class="ramadhan-link-btn" type="button" id="btn-prep-reset">Reset Centang</button>
+            </div>
           </div>
 
-          <!-- Kalkulator Zakat Fitrah -->
-          <div class="card">
-            <h3>Kalkulator Zakat Fitrah</h3>
-            <p class="muted">Estimasi cepat (2,5 kg atau 3,5 liter beras per jiwa).</p>
-            <div class="zakat-row">
-              <div>
-                <label class="zakat-label" for="zakat-jiwa">Jumlah Jiwa</label>
-                <input class="input-field" id="zakat-jiwa" type="number" min="1" value="1" />
+          <!-- Pintasan Doa Puasa & Ramadhan -->
+          <div class="ramadhan-shortcut-card" id="btn-ramadhan-to-doa" role="button" tabindex="0">
+            <div class="ramadhan-card-title-wrap">
+              <div class="ramadhan-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
               </div>
               <div>
-                <label class="zakat-label" for="zakat-beras">Harga Beras / kg (Rp)</label>
-                <input class="input-field" id="zakat-beras" type="number" min="1000" step="500" value="16000" />
+                <h3 style="margin:0; font-size:0.92rem;">Doa Puasa &amp; Ramadhan</h3>
+                <p class="ramadhan-card-desc">Buka kumpulan doa berbuka, puasa, Lailatul Qadar, dan hari raya.</p>
               </div>
             </div>
-            <div class="zakat-result">
-              <span class="muted" style="font-weight:600;">Total Zakat Fitrah</span>
-              <span class="zakat-result-val" id="zakat-total">Rp 40.000</span>
-            </div>
+            <span class="ramadhan-shortcut-cta">Buka Doa →</span>
           </div>
         </section>
 
@@ -2826,6 +4116,30 @@
           year: 'numeric'
         });
       }
+
+      const heroClockEl = document.getElementById('hero-clock-time');
+      const heroTzEl = document.getElementById('hero-clock-tz');
+      const heroCityEl = document.getElementById('hero-clock-city');
+      const heroGreetEl = document.getElementById('hero-greeting');
+      let tzInfo = { city: 'Banjarbaru', tzLabel: 'WITA', tzName: 'Asia/Makassar' };
+      try {
+        if (typeof getSelectedCityInfo === 'function') {
+          const saved = localStorage.getItem('sajadah_prayer_city') || 'Banjarbaru|Kalimantan Selatan|WITA|Asia/Makassar';
+          const [city, , tzLabel, tzName] = saved.split('|');
+          if (city && tzLabel && tzName) tzInfo = { city, tzLabel, tzName };
+        }
+      } catch {}
+      const nowCity = new Date(new Date().toLocaleString('en-US', { timeZone: tzInfo.tzName }));
+      const hh = String(nowCity.getHours()).padStart(2, '0');
+      const mm = String(nowCity.getMinutes()).padStart(2, '0');
+      if (heroClockEl) heroClockEl.textContent = `${hh}:${mm}`;
+      if (heroTzEl) heroTzEl.textContent = tzInfo.tzLabel;
+      if (heroCityEl) heroCityEl.textContent = tzInfo.city;
+      if (heroGreetEl) {
+        const h = nowCity.getHours();
+        const salam = h < 11 ? 'Selamat Pagi' : h < 15 ? 'Selamat Siang' : h < 18 ? 'Selamat Sore' : 'Selamat Malam';
+        heroGreetEl.textContent = `Assalamu'alaikum • ${salam}`;
+      }
     }
     updateAnalogClock();
     setInterval(updateAnalogClock, 1000);
@@ -2917,6 +4231,40 @@
       goToQuote(quoteIdx + 1);
       resetQuoteAutoPlay();
     });
+    document.getElementById('btn-copy-quote')?.addEventListener('click', () => {
+      const q = DAILY_QUOTES[quoteIdx];
+      if (!q) return;
+      const text = `${q.text}\n— ${q.source}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Kutipan disalin'))
+          .catch(() => copyTextFallback(text));
+      } else {
+        copyTextFallback(text);
+      }
+    });
+
+    document.querySelectorAll('[data-tab-jump]').forEach((el) => {
+      if (el.classList.contains('qa-btn')) return;
+      el.addEventListener('click', () => switchTab(el.dataset.tabJump));
+      if (el.getAttribute('role') === 'button') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            switchTab(el.dataset.tabJump);
+          }
+        });
+      }
+    });
+
+    document.querySelectorAll('[data-home-doa]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switchTab('doa');
+        const target = btn.dataset.homeDoa;
+        const chip = document.querySelector(`#doa-quick-chips .doa-qchip[data-quick="${target}"]`);
+        if (chip) chip.click();
+      });
+    });
 
     const quoteViewport = document.getElementById('quote-viewport');
     let touchStartX = 0;
@@ -2931,29 +4279,67 @@
       }
     }, { passive: true });
 
-    function renderLastReadCard() {
+    function getLastReadSurah() {
       const raw = localStorage.getItem('sajadah_last_surah');
+      if (!raw) return null;
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.nomor ? parsed : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveLastReadSurah(data) {
+      localStorage.setItem('sajadah_last_surah', JSON.stringify(data));
+      renderLastReadCard();
+    }
+
+    function renderLastReadCard() {
+      const last = getLastReadSurah();
       const titleEl = document.getElementById('resume-quran-title');
       const subEl = document.getElementById('resume-quran-sub');
       const ctaEl = document.getElementById('resume-quran-cta');
-      if (!raw || !titleEl || !subEl || !ctaEl) return;
-      try {
-        const last = JSON.parse(raw);
-        titleEl.textContent = `Lanjutkan: ${last.namaLatin}`;
-        subEl.textContent = `QS. ${last.nomor} • ${last.arti} (${last.jumlahAyat} ayat)`;
-        ctaEl.title = 'Lanjut Baca ' + last.namaLatin;
-      } catch {}
+      const bannerEl = document.getElementById('quran-last-read-banner');
+      const bannerTitleEl = document.getElementById('quran-last-banner-title');
+      const bannerSubEl = document.getElementById('quran-last-banner-sub');
+
+      if (!last) {
+        bannerEl?.classList.add('hidden');
+        return;
+      }
+
+      const ayatPart = last.ayat ? ` • Ayat ${last.ayat}` : '';
+      if (titleEl) titleEl.textContent = `Lanjutkan: ${last.namaLatin}`;
+      if (subEl) subEl.textContent = `QS. ${last.nomor}${ayatPart} • ${last.arti} (${last.jumlahAyat} ayat)`;
+      if (ctaEl) ctaEl.title = 'Lanjut Baca ' + last.namaLatin;
+
+      if (bannerEl && bannerTitleEl && bannerSubEl) {
+        bannerEl.classList.remove('hidden');
+        bannerTitleEl.textContent = last.namaLatin;
+        bannerSubEl.textContent = `QS. ${last.nomor}${ayatPart} dari ${last.jumlahAyat} ayat`;
+      }
     }
     renderLastReadCard();
 
+    function openLastReadSurah() {
+      const last = getLastReadSurah();
+      if (!last) return;
+      switchTab('quran');
+      openSurah(last.nomor, last.ayat || null);
+    }
+
     document.getElementById('resume-quran-btn')?.addEventListener('click', () => {
       switchTab('quran');
-      const raw = localStorage.getItem('sajadah_last_surah');
-      if (raw) {
-        try {
-          const last = JSON.parse(raw);
-          if (last.nomor) openSurah(last.nomor);
-        } catch {}
+      const last = getLastReadSurah();
+      if (last) openSurah(last.nomor, last.ayat || null);
+    });
+
+    document.getElementById('quran-last-read-banner')?.addEventListener('click', openLastReadSurah);
+    document.getElementById('quran-last-read-banner')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLastReadSurah();
       }
     });
 
@@ -3073,6 +4459,25 @@
         ticker.innerHTML = `${itemsHtml}<span class="ticker-dot">•</span>${itemsHtml}<span class="ticker-dot">•</span>`;
       }
       updateNextPrayer();
+      updateRamadhanTimes();
+      updateHomePrayerGrid();
+    }
+
+    let lastHomePrayerSig = '';
+    function updateHomePrayerGrid(nextKey = null) {
+      const grid = document.getElementById('home-prayer-grid');
+      const cityEl = document.getElementById('home-prayer-city');
+      const { city, tzLabel } = getSelectedCityInfo();
+      if (cityEl) cityEl.textContent = `${city} (${tzLabel})`;
+      if (!grid || !prayerTimings) return;
+      const sig = `${city}|${tzLabel}|${nextKey || ''}|${PRAYER_KEYS.map((p) => prayerTimings[p.key] || '').join(',')}`;
+      if (sig === lastHomePrayerSig) return;
+      lastHomePrayerSig = sig;
+      grid.innerHTML = PRAYER_KEYS.map((p) => {
+        const isNext = nextKey && p.key === nextKey;
+        const timeStr = (prayerTimings[p.key] || '--:--').slice(0, 5);
+        return `<div class="home-prayer-cell ${isNext ? 'is-next' : ''}"><span class="hp-name">${p.label}</span><span class="hp-time">${timeStr}</span></div>`;
+      }).join('');
     }
 
     function updateNextPrayer() {
@@ -3085,13 +4490,13 @@
         const [hh, mm] = (prayerTimings[p.key] || '00:00').slice(0, 5).split(':').map(Number);
         const pSec = hh * 3600 + mm * 60;
         if (pSec > nowSec) {
-          next = { label: p.label, diff: pSec - nowSec };
+          next = { key: p.key, label: p.label, time: (prayerTimings[p.key] || '--:--').slice(0, 5), diff: pSec - nowSec };
           break;
         }
       }
       if (!next) {
         const [hh, mm] = (prayerTimings.Fajr || '04:30').slice(0, 5).split(':').map(Number);
-        next = { label: 'Subuh', diff: 86400 - nowSec + hh * 3600 + mm * 60 };
+        next = { key: 'Fajr', label: 'Subuh', time: (prayerTimings.Fajr || '--:--').slice(0, 5), diff: 86400 - nowSec + hh * 3600 + mm * 60 };
       }
       const fmt = (n) => String(n).padStart(2, '0');
       const { city, tzLabel } = getSelectedCityInfo();
@@ -3102,6 +4507,11 @@
         nextCountdownEl.textContent =
           `${fmt(Math.floor(next.diff / 3600))}:${fmt(Math.floor((next.diff % 3600) / 60))}:${fmt(next.diff % 60)}`;
       }
+      const homeKpiPrayer = document.getElementById('home-kpi-prayer');
+      const homeKpiTime = document.getElementById('home-kpi-prayer-time');
+      if (homeKpiPrayer) homeKpiPrayer.textContent = next.label;
+      if (homeKpiTime) homeKpiTime.textContent = `${next.time} ${tzLabel}`;
+      updateHomePrayerGrid(next.key);
     }
 
     async function fetchPrayerTimes() {
@@ -3212,21 +4622,39 @@
     function renderSurahList(items) {
       const list = document.getElementById('surah-list');
       if (!list) return;
-      list.innerHTML = items.map(
-        (s) => `<div class="surah-item" data-nomor="${s.nomor}">
+      const last = getLastReadSurah();
+      const lastNomor = last ? String(last.nomor) : '';
+
+      list.innerHTML = items.map((s) => {
+        const isLast = String(s.nomor) === lastNomor;
+        const badgeText = isLast
+          ? (last.ayat ? `Terakhir • Ayat ${last.ayat}` : 'Terakhir Dibaca')
+          : '';
+        const badgeHtml = isLast
+          ? `<span class="surah-last-pill"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>${badgeText}</span>`
+          : '';
+        return `<div class="surah-item ${isLast ? 'is-last-read' : ''}" data-nomor="${s.nomor}">
           <div class="surah-item-left">
             <div class="surah-num">${s.nomor}</div>
-            <div><strong>${s.namaLatin}</strong><div class="muted small">${s.arti} • ${s.jumlahAyat} ayat</div></div>
+            <div><strong>${s.namaLatin}</strong>${badgeHtml}<div class="muted small">${s.arti} • ${s.jumlahAyat} ayat</div></div>
           </div>
           <div class="surah-arab">${s.nama}</div>
-        </div>`
-      ).join('');
+        </div>`;
+      }).join('');
       list.querySelectorAll('.surah-item').forEach((el) => {
         el.addEventListener('click', () => openSurah(el.dataset.nomor));
       });
     }
 
-    async function openSurah(nomor) {
+    function scrollToAyat(ayatNomor) {
+      if (!ayatNomor) return;
+      const targetEl = document.getElementById(`ayat-${ayatNomor}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    async function openSurah(nomor, jumpAyat = null) {
       stopAudio();
       stopAutoScroll();
       savedQuranScrollTop = 0;
@@ -3240,38 +4668,72 @@
         const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
         const json = await res.json();
         currentSurahData = json.data;
-        localStorage.setItem('sajadah_last_surah', JSON.stringify({
+        const prevLast = getLastReadSurah();
+        const preservedAyat = prevLast && String(prevLast.nomor) === String(currentSurahData.nomor)
+          ? (prevLast.ayat || null)
+          : null;
+        saveLastReadSurah({
           nomor: currentSurahData.nomor,
           namaLatin: currentSurahData.namaLatin,
           arti: currentSurahData.arti,
-          jumlahAyat: currentSurahData.jumlahAyat
-        }));
-        renderLastReadCard();
+          jumlahAyat: currentSurahData.jumlahAyat,
+          ayat: preservedAyat,
+          updatedAt: Date.now()
+        });
         const fullAudio = currentSurahData.audioFull?.['05'] || currentSurahData.audioFull?.['01'] || '';
         const playSurahBtn = document.getElementById('btn-play-surah');
         if (playSurahBtn) playSurahBtn.dataset.url = fullAudio;
-        document.getElementById('surah-detail-header').innerHTML = `
-          <h2>${currentSurahData.namaLatin} (${currentSurahData.nama})</h2>
-          <p class="muted">${currentSurahData.arti} • ${currentSurahData.jumlahAyat} Ayat</p>`;
+        renderSurahHeader();
         renderVerses();
+        const targetAyat = jumpAyat || null;
+        if (targetAyat && !isMushafMode) {
+          setTimeout(() => scrollToAyat(targetAyat), 120);
+        }
       } catch {
         document.getElementById('surah-verses').innerHTML = '<div class="card muted">Gagal memuat detail surah.</div>';
       }
     }
 
+    function renderSurahHeader() {
+      if (!currentSurahData) return;
+      const header = document.getElementById('surah-detail-header');
+      if (!header) return;
+      const last = getLastReadSurah();
+      const bookmarkedAyat = last && String(last.nomor) === String(currentSurahData.nomor) && last.ayat
+        ? Number(last.ayat)
+        : null;
+      const jumpHtml = bookmarkedAyat && !isMushafMode
+        ? `<div style="margin-top:8px;"><button type="button" class="chip-btn" id="btn-jump-last-ayat">↗ Lanjut ke Ayat ${bookmarkedAyat}</button></div>`
+        : '';
+      header.innerHTML = `
+        <h2>${currentSurahData.namaLatin} (${currentSurahData.nama})</h2>
+        <p class="muted">${currentSurahData.arti} • ${currentSurahData.jumlahAyat} Ayat</p>
+        ${jumpHtml}`;
+      document.getElementById('btn-jump-last-ayat')?.addEventListener('click', () => scrollToAyat(bookmarkedAyat));
+    }
+
     function renderVerses() {
       if (!currentSurahData) return;
       const box = document.getElementById('surah-verses');
+      const last = getLastReadSurah();
+      const bookmarkedAyat = last && String(last.nomor) === String(currentSurahData.nomor) && last.ayat
+        ? Number(last.ayat)
+        : null;
+
       if (isMushafMode) {
         const text = currentSurahData.ayat.map((a) => `${a.teksArab} ﴿${toArabicNum(a.nomorAyat)}﴾`).join(' ');
         box.innerHTML = `<div class="mushaf-container">${text}</div>`;
       } else {
         box.innerHTML = currentSurahData.ayat.map((a) => {
           const audioUrl = a.audio?.['05'] || a.audio?.['01'] || '';
-          return `<div class="verse-card">
+          const isMarked = bookmarkedAyat === Number(a.nomorAyat);
+          return `<div class="verse-card ${isMarked ? 'is-bookmarked' : ''}" id="ayat-${a.nomorAyat}">
             <div class="verse-top">
-              <span class="verse-badge">Ayat ${a.nomorAyat}</span>
+              <span class="verse-badge ${isMarked ? 'is-bookmarked' : ''}">${isMarked ? `Ayat ${a.nomorAyat} • Terakhir Dibaca` : `Ayat ${a.nomorAyat}`}</span>
               <div class="verse-actions">
+                <button class="verse-mini-btn btn-bookmark-ayat ${isMarked ? 'bookmarked' : ''}" data-nomor="${a.nomorAyat}" title="${isMarked ? 'Ditandai Terakhir Dibaca' : 'Tandai Terakhir Dibaca'}" aria-label="Tandai Ayat ${a.nomorAyat} terakhir dibaca">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="${isMarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
                 <button class="verse-mini-btn btn-play-ayat" data-url="${audioUrl}" title="Putar Ayat">▶</button>
                 <button class="verse-mini-btn btn-copy-ayat" data-nomor="${a.nomorAyat}" title="Salin Ayat & Arti">⧉</button>
               </div>
@@ -3282,6 +4744,23 @@
           </div>`;
         }).join('');
 
+        box.querySelectorAll('.btn-bookmark-ayat').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ayatNo = Number(btn.dataset.nomor);
+            if (!currentSurahData || !ayatNo) return;
+            saveLastReadSurah({
+              nomor: currentSurahData.nomor,
+              namaLatin: currentSurahData.namaLatin,
+              arti: currentSurahData.arti,
+              jumlahAyat: currentSurahData.jumlahAyat,
+              ayat: ayatNo,
+              updatedAt: Date.now()
+            });
+            renderSurahHeader();
+            renderVerses();
+            showToast(`Ditandai: ${currentSurahData.namaLatin} ayat ${ayatNo}`);
+          });
+        });
         box.querySelectorAll('.btn-play-ayat').forEach((btn) => {
           btn.addEventListener('click', () => toggleAudio(btn.dataset.url, btn));
         });
@@ -3363,10 +4842,13 @@ ${ayat.teksArab}
       savedQuranScrollTop = 0;
       document.getElementById('quran-detail-view').classList.add('hidden');
       document.getElementById('quran-list-view').classList.remove('hidden');
+      const q = (document.getElementById('quran-search')?.value || '').toLowerCase();
+      renderSurahList(q ? allSurahs.filter((s) => s.namaLatin.toLowerCase().includes(q) || s.arti.toLowerCase().includes(q)) : allSurahs);
     });
     document.getElementById('btn-mushaf')?.addEventListener('click', (e) => {
       isMushafMode = !isMushafMode;
       e.currentTarget.classList.toggle('active', isMushafMode);
+      renderSurahHeader();
       renderVerses();
     });
     document.getElementById('btn-play-surah')?.addEventListener('click', (e) => {
@@ -3398,16 +4880,222 @@ ${ayat.teksArab}
     });
     loadSurahs();
 
-    /* === PERSIAPAN RAMADHAN: COUNTDOWN, QADHA, CHECKLIST, ZAKAT === */
-    function updateRamadhanCountdown() {
-      const target = new Date('2027-02-18T00:00:00+08:00');
-      const now = new Date();
-      const diffMs = target - now;
-      const days = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
-      const el = document.getElementById('ramadhan-days-left');
-      if (el) el.textContent = String(days);
+    /* === PERSIAPAN RAMADHAN: DASHBOARD LENGKAP + AUTO-UPDATE TANGGAL === */
+    const RAMADHAN_CACHE_KEY = 'sajadah_ramadhan_dates_v1';
+    const RAMADHAN_FALLBACK = [
+      { year: 1448, start: '2027-02-08', end: '2027-03-10', days: 30 },
+      { year: 1449, start: '2028-01-28', end: '2028-02-27', days: 30 },
+      { year: 1450, start: '2029-01-16', end: '2029-02-15', days: 30 }
+    ];
+    let ramadhanSchedule = RAMADHAN_FALLBACK.slice();
+    try {
+      const cachedSchedule = JSON.parse(localStorage.getItem(RAMADHAN_CACHE_KEY) || '[]');
+      if (Array.isArray(cachedSchedule) && cachedSchedule.length > 0) {
+        const merged = new Map(RAMADHAN_FALLBACK.map((x) => [x.year, x]));
+        cachedSchedule.forEach((x) => {
+          if (x && x.year && /^\d{4}-\d{2}-\d{2}$/.test(x.start) && /^\d{4}-\d{2}-\d{2}$/.test(x.end)) {
+            merged.set(Number(x.year), x);
+          }
+        });
+        ramadhanSchedule = [...merged.values()].sort((a, b) => a.year - b.year);
+      }
+    } catch {}
+
+    let ramadhanDaysLeft = 0;
+    let isRamadhanOngoing = false;
+    let lastRamadhanDayKey = '';
+
+    function parseIsoDateUtc(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return Date.UTC(y, m - 1, d);
     }
+
+    function getTodayUtcByTz() {
+      const { tzName } = getSelectedCityInfo();
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: tzName,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const iso = `${map.year}-${map.month}-${map.day}`;
+      return { iso, utc: parseIsoDateUtc(iso) };
+    }
+
+    function formatShortIdDate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'UTC',
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).format(dt);
+    }
+
+    function estimateNextRamadhanByIntl(afterUtc) {
+      try {
+        const fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+          timeZone: 'UTC',
+          year: 'numeric',
+          month: 'numeric',
+          day: 'numeric'
+        });
+        let cursor = afterUtc;
+        for (let i = 0; i < 420; i++) {
+          const p = Object.fromEntries(fmt.formatToParts(new Date(cursor)).map((x) => [x.type, x.value]));
+          if (Number(p.month) === 9 && Number(p.day) === 1) {
+            const startIso = new Date(cursor).toISOString().slice(0, 10);
+            const endUtc = cursor + 30 * 86400000;
+            const endIso = new Date(endUtc).toISOString().slice(0, 10);
+            return { year: Number(p.year), start: startIso, end: endIso, days: 30 };
+          }
+          cursor += 86400000;
+        }
+      } catch {}
+      return null;
+    }
+
+    function getActiveRamadhanEntry(todayUtc) {
+      const found = ramadhanSchedule.find((entry) => todayUtc < parseIsoDateUtc(entry.end));
+      if (found) return found;
+      const computed = estimateNextRamadhanByIntl(todayUtc);
+      if (computed) {
+        ramadhanSchedule.push(computed);
+        return computed;
+      }
+      return RAMADHAN_FALLBACK[RAMADHAN_FALLBACK.length - 1];
+    }
+
+    async function syncRamadhanScheduleFromApi() {
+      const today = getTodayUtcByTz();
+      const entry = getActiveRamadhanEntry(today.utc);
+      const targetYear = entry?.year || 1448;
+      const yearsToFetch = [targetYear, targetYear + 1];
+      let updated = false;
+
+      const toIso = (ddmmyyyy) => {
+        const [d, m, y] = String(ddmmyyyy || '').split('-');
+        return y && m && d ? `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}` : '';
+      };
+
+      const merged = new Map(ramadhanSchedule.map((x) => [Number(x.year), x]));
+      for (const hYear of yearsToFetch) {
+        try {
+          const [rStart, rEnd] = await Promise.all([
+            fetch(`https://api.aladhan.com/v1/hToG/01-09-${hYear}`),
+            fetch(`https://api.aladhan.com/v1/hToG/01-10-${hYear}`)
+          ]);
+          if (!rStart.ok || !rEnd.ok) continue;
+          const jStart = await rStart.json();
+          const jEnd = await rEnd.json();
+          const startIso = toIso(jStart?.data?.gregorian?.date);
+          const syawalIso = toIso(jEnd?.data?.gregorian?.date);
+          if (!startIso || !syawalIso) continue;
+          const calcDays = Math.round((parseIsoDateUtc(syawalIso) - parseIsoDateUtc(startIso)) / 86400000);
+          if (calcDays >= 28 && calcDays <= 31) {
+            merged.set(hYear, { year: hYear, start: startIso, end: syawalIso, days: calcDays });
+            updated = true;
+          }
+        } catch {}
+      }
+
+      if (updated) {
+        ramadhanSchedule = [...merged.values()].sort((a, b) => a.year - b.year);
+        localStorage.setItem(RAMADHAN_CACHE_KEY, JSON.stringify(ramadhanSchedule));
+        updateRamadhanCountdown(true);
+      }
+    }
+
+    function updateRamadhanCountdown(forceRenderQadha = false) {
+      const today = getTodayUtcByTz();
+      const entry = getActiveRamadhanEntry(today.utc);
+      const startUtc = parseIsoDateUtc(entry.start);
+      const endUtc = parseIsoDateUtc(entry.end);
+      const totalDays = entry.days || Math.round((endUtc - startUtc) / 86400000) || 30;
+      const hijriYear = `${entry.year} H`;
+      const dateLabel = formatShortIdDate(entry.start);
+
+      const badgeEl = document.getElementById('ramadhan-status-badge');
+      const subEl = document.getElementById('ramadhan-hero-sub');
+      const numEl = document.getElementById('ramadhan-days-left');
+      const lblEl = document.getElementById('ramadhan-countdown-label');
+      const csubEl = document.getElementById('ramadhan-countdown-sub');
+      const kpiDaysEl = document.getElementById('kpi-ramadhan-days');
+      const kpiWeeksEl = document.getElementById('kpi-ramadhan-weeks');
+      const hkRam = document.getElementById('home-kpi-ramadhan');
+      const hkRamSub = document.getElementById('home-kpi-ramadhan-sub');
+
+      if (today.utc >= startUtc && today.utc < endUtc) {
+        const dayOfRamadhan = Math.round((today.utc - startUtc) / 86400000) + 1;
+        const sisaRamadhan = Math.max(0, totalDays - dayOfRamadhan);
+        isRamadhanOngoing = true;
+        ramadhanDaysLeft = 0;
+        if (badgeEl) badgeEl.textContent = `${hijriYear} • Sedang Berlangsung`;
+        if (subEl) subEl.textContent = `Marhaban ya Ramadhan! Hari ke-${dayOfRamadhan} dari ${totalDays} hari.`;
+        if (numEl) numEl.textContent = String(dayOfRamadhan);
+        if (lblEl) lblEl.textContent = 'hari ke-';
+        if (csubEl) csubEl.textContent = `${sisaRamadhan} hari tersisa`;
+        if (kpiDaysEl) kpiDaysEl.textContent = `Hari ${dayOfRamadhan}`;
+        if (kpiWeeksEl) kpiWeeksEl.textContent = `${sisaRamadhan} hari tersisa`;
+        if (hkRam) hkRam.textContent = `Hari ${dayOfRamadhan}`;
+        if (hkRamSub) hkRamSub.textContent = `${hijriYear} berlangsung`;
+      } else {
+        isRamadhanOngoing = false;
+        ramadhanDaysLeft = Math.max(0, Math.round((startUtc - today.utc) / 86400000));
+        const weeks = Math.floor(ramadhanDaysLeft / 7);
+        const remDays = ramadhanDaysLeft % 7;
+        const weekLabel = weeks > 0
+          ? (remDays === 0 ? `${weeks} minggu` : `±${weeks} minggu`)
+          : 'Segera tiba';
+
+        if (badgeEl) badgeEl.textContent = `${hijriYear} • Perkiraan`;
+        if (subEl) subEl.textContent = `Menuju 1 Ramadhan ${hijriYear} (perkiraan ${dateLabel})`;
+        if (numEl) numEl.textContent = String(ramadhanDaysLeft);
+        if (lblEl) lblEl.textContent = 'hari lagi';
+        if (csubEl) csubEl.textContent = weekLabel;
+        if (kpiDaysEl) kpiDaysEl.textContent = `${ramadhanDaysLeft} hari`;
+        if (kpiWeeksEl) kpiWeeksEl.textContent = weekLabel;
+        if (hkRam) hkRam.textContent = `${ramadhanDaysLeft} hari`;
+        if (hkRamSub) hkRamSub.textContent = hijriYear;
+      }
+
+      lastRamadhanDayKey = today.iso;
+      if (forceRenderQadha && typeof renderQadha === 'function') {
+        renderQadha();
+      }
+    }
+
+    function checkRamadhanDayRollover() {
+      const today = getTodayUtcByTz();
+      if (today.iso !== lastRamadhanDayKey) {
+        updateRamadhanCountdown(true);
+      }
+    }
+
+    function updateRamadhanTimes() {
+      const imsakEl = document.getElementById('ramadhan-imsak-time');
+      const maghribEl = document.getElementById('ramadhan-maghrib-time');
+      const cityEl = document.getElementById('ramadhan-city-label');
+      const { city, tzLabel } = getSelectedCityInfo();
+      if (cityEl) cityEl.textContent = `${city} (${tzLabel})`;
+      if (!prayerTimings) return;
+      if (imsakEl) imsakEl.textContent = (prayerTimings.Imsak || '--:--').slice(0, 5);
+      if (maghribEl) maghribEl.textContent = (prayerTimings.Maghrib || '--:--').slice(0, 5);
+    }
+
     updateRamadhanCountdown();
+    updateRamadhanTimes();
+    syncRamadhanScheduleFromApi();
+    setInterval(checkRamadhanDayRollover, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkRamadhanDayRollover();
+    });
+
+    document.getElementById('btn-ramadhan-to-sholat')?.addEventListener('click', () => switchTab('sholat'));
+    document.getElementById('btn-khatam-to-quran')?.addEventListener('click', () => switchTab('quran'));
 
     // Tracker Qadha Puasa
     let qadhaSisa = Number(localStorage.getItem('sajadah_qadha_sisa')) || 0;
@@ -3417,15 +5105,47 @@ ${ayat.teksArab}
       const valEl = document.getElementById('qadha-value');
       const statusEl = document.getElementById('qadha-status-text');
       const paidEl = document.getElementById('qadha-paid-text');
+      const pctEl = document.getElementById('qadha-pct-text');
+      const fillEl = document.getElementById('qadha-progress-fill');
       const doneBtn = document.getElementById('btn-qadha-done');
+      const undoBtn = document.getElementById('btn-qadha-undo');
+      const resetBtn = document.getElementById('btn-qadha-reset');
+      const kpiSisaEl = document.getElementById('kpi-qadha-sisa');
+      const kpiPaidEl = document.getElementById('kpi-qadha-paid');
+
+      const total = qadhaSisa + qadhaPaid;
+      const pct = total === 0 ? 100 : Math.round((qadhaPaid / total) * 100);
+      const isOverdueRisk = !isRamadhanOngoing && qadhaSisa > 0 && qadhaSisa > ramadhanDaysLeft;
+
       if (valEl) valEl.textContent = String(qadhaSisa);
       if (paidEl) paidEl.textContent = `Sudah dibayar: ${qadhaPaid} hari`;
+      if (pctEl) pctEl.textContent = total === 0 ? 'Bebas qadha' : `${pct}% lunas`;
+      if (fillEl) fillEl.style.width = `${total === 0 ? 0 : pct}%`;
+
       if (statusEl) {
-        statusEl.textContent = qadhaSisa === 0
-          ? 'Alhamdulillah, tidak ada sisa hutang puasa.'
-          : `Tersisa ${qadhaSisa} hari lagi untuk dilunasi.`;
+        statusEl.classList.toggle('is-warn', isOverdueRisk);
+        if (qadhaSisa === 0) {
+          statusEl.textContent = 'Alhamdulillah, tidak ada sisa tanggungan puasa.';
+        } else if (isOverdueRisk) {
+          statusEl.textContent = `Perhatian: sisa ${qadhaSisa} hari melebihi waktu menuju Ramadhan (${ramadhanDaysLeft} hari). Segera cicil mulai sekarang.`;
+        } else if (!isRamadhanOngoing && ramadhanDaysLeft > 0) {
+          const perWeek = Math.max(1, Math.ceil((qadhaSisa / ramadhanDaysLeft) * 7));
+          statusEl.textContent = `Tersisa ${qadhaSisa} hari. Ritme ±${perWeek} hari/minggu cukup untuk lunas sebelum Ramadhan.`;
+        } else {
+          statusEl.textContent = `Tersisa ${qadhaSisa} hari lagi untuk dilunasi.`;
+        }
       }
+
+      if (kpiSisaEl) {
+        kpiSisaEl.textContent = `${qadhaSisa} hari`;
+        kpiSisaEl.classList.toggle('is-warn', isOverdueRisk);
+      }
+      if (kpiPaidEl) kpiPaidEl.textContent = `${qadhaPaid} dibayar`;
+
       if (doneBtn) doneBtn.disabled = qadhaSisa === 0;
+      if (undoBtn) undoBtn.disabled = qadhaPaid === 0;
+      if (resetBtn) resetBtn.disabled = qadhaSisa === 0 && qadhaPaid === 0;
+
       localStorage.setItem('sajadah_qadha_sisa', String(qadhaSisa));
       localStorage.setItem('sajadah_qadha_paid', String(qadhaPaid));
     }
@@ -3447,71 +5167,344 @@ ${ayat.teksArab}
         showToast('Alhamdulillah, 1 hari qadha selesai');
       }
     });
+    document.getElementById('btn-qadha-undo')?.addEventListener('click', () => {
+      if (qadhaPaid > 0) {
+        qadhaPaid--;
+        qadhaSisa++;
+        renderQadha();
+        showToast('1 hari qadha dibatalkan');
+      }
+    });
+    document.getElementById('btn-qadha-reset')?.addEventListener('click', () => {
+      if (confirm('Reset seluruh hitungan sisa dan qadha yang sudah dibayar?')) {
+        qadhaSisa = 0;
+        qadhaPaid = 0;
+        renderQadha();
+        showToast('Tracker qadha direset');
+      }
+    });
 
-    // Checklist Persiapan
-    const PREP_ITEMS = [
-      'Lunasi sisa hutang puasa (Qadha) tahun lalu',
-      'Biasakan sholat fardhu tepat waktu & rawatib',
-      'Latihan puasa sunnah Senin-Kamis',
-      'Mulai tilawah rutin 1–2 halaman per hari',
-      'Siapkan rencana menu sahur & berbuka sehat',
-      'Alokasikan anggaran zakat, infaq & sedekah'
+    // Kalkulator Zakat Fitrah & Fidyah
+    const zakatJiwaEl = document.getElementById('zakat-jiwa');
+    const zakatBerasEl = document.getElementById('zakat-beras');
+    const zakatBerasLabelEl = document.getElementById('zakat-beras-label');
+    const zakatTotalEl = document.getElementById('zakat-total');
+    const zakatDetailEl = document.getElementById('zakat-detail-text');
+    const zakatPerJiwaEl = document.getElementById('zakat-per-jiwa');
+
+    const fidyahHariEl = document.getElementById('fidyah-hari');
+    const fidyahHargaEl = document.getElementById('fidyah-harga');
+    const fidyahTotalEl = document.getElementById('fidyah-total');
+    const fidyahDetailEl = document.getElementById('fidyah-detail-text');
+
+    let zakatUnit = localStorage.getItem('sajadah_zakat_unit') === 'liter' ? 'liter' : 'kg';
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function syncZakatUnitUI() {
+      document.querySelectorAll('[data-zakat-unit]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.zakatUnit === zakatUnit);
+      });
+      if (zakatBerasLabelEl) {
+        zakatBerasLabelEl.textContent = zakatUnit === 'liter'
+          ? 'Harga Beras / liter (Rp)'
+          : 'Harga Beras / kg (Rp)';
+      }
+    }
+
+    function calcZakatFitrah() {
+      const jiwa = Math.max(0, Number(zakatJiwaEl?.value) || 0);
+      const harga = Math.max(0, Number(zakatBerasEl?.value) || 0);
+      const perJiwaTakaran = zakatUnit === 'liter' ? 3.5 : 2.5;
+      const unitShort = zakatUnit === 'liter' ? 'liter' : 'kg';
+      const totalTakaran = +(jiwa * perJiwaTakaran).toFixed(1);
+      const perJiwaRp = Math.round(perJiwaTakaran * harga);
+      const totalRp = Math.round(jiwa * perJiwaTakaran * harga);
+
+      if (zakatTotalEl) zakatTotalEl.textContent = formatRupiah(totalRp);
+      if (zakatDetailEl) {
+        zakatDetailEl.textContent = `${jiwa} jiwa × ${String(perJiwaTakaran).replace('.', ',')} ${unitShort} = ${String(totalTakaran).replace('.', ',')} ${unitShort}`;
+      }
+      if (zakatPerJiwaEl) zakatPerJiwaEl.textContent = `${formatRupiah(perJiwaRp)} / jiwa`;
+
+      localStorage.setItem('sajadah_zakat_unit', zakatUnit);
+      localStorage.setItem('sajadah_zakat_jiwa', String(jiwa || 1));
+      localStorage.setItem('sajadah_zakat_beras', String(harga || 16000));
+    }
+
+    function calcFidyah() {
+      const hari = Math.max(0, Number(fidyahHariEl?.value) || 0);
+      const harga = Math.max(0, Number(fidyahHargaEl?.value) || 0);
+      const total = Math.round(hari * harga);
+      if (fidyahTotalEl) fidyahTotalEl.textContent = formatRupiah(total);
+      if (fidyahDetailEl) fidyahDetailEl.textContent = `${hari} hari × ${formatRupiah(harga)}`;
+      localStorage.setItem('sajadah_fidyah_hari', String(hari));
+      localStorage.setItem('sajadah_fidyah_harga', String(harga || 35000));
+    }
+
+    if (zakatJiwaEl) zakatJiwaEl.value = localStorage.getItem('sajadah_zakat_jiwa') || '1';
+    if (zakatBerasEl) zakatBerasEl.value = localStorage.getItem('sajadah_zakat_beras') || '16000';
+    if (fidyahHariEl) fidyahHariEl.value = localStorage.getItem('sajadah_fidyah_hari') || '1';
+    if (fidyahHargaEl) fidyahHargaEl.value = localStorage.getItem('sajadah_fidyah_harga') || '35000';
+
+    syncZakatUnitUI();
+    calcZakatFitrah();
+    calcFidyah();
+
+    zakatJiwaEl?.addEventListener('input', calcZakatFitrah);
+    zakatBerasEl?.addEventListener('input', calcZakatFitrah);
+    fidyahHariEl?.addEventListener('input', calcFidyah);
+    fidyahHargaEl?.addEventListener('input', calcFidyah);
+
+    document.querySelectorAll('[data-calc-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.calcTab;
+        document.querySelectorAll('[data-calc-tab]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        document.getElementById('calc-panel-fitrah')?.classList.toggle('hidden', mode !== 'fitrah');
+        document.getElementById('calc-panel-fidyah')?.classList.toggle('hidden', mode !== 'fidyah');
+      });
+    });
+
+    document.querySelectorAll('[data-zakat-unit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        zakatUnit = btn.dataset.zakatUnit === 'liter' ? 'liter' : 'kg';
+        syncZakatUnitUI();
+        calcZakatFitrah();
+      });
+    });
+
+    document.getElementById('btn-fidyah-sync-qadha')?.addEventListener('click', () => {
+      if (fidyahHariEl) fidyahHariEl.value = String(qadhaSisa);
+      calcFidyah();
+      showToast(`Diisi dari sisa qadha (${qadhaSisa} hari)`);
+    });
+
+    function copySummaryText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => copyTextFallback(text));
+      } else {
+        copyTextFallback(text);
+      }
+    }
+
+    document.getElementById('btn-copy-zakat')?.addEventListener('click', () => {
+      const jiwa = Math.max(0, Number(zakatJiwaEl?.value) || 0);
+      const harga = Math.max(0, Number(zakatBerasEl?.value) || 0);
+      const perJiwaTakaran = zakatUnit === 'liter' ? 3.5 : 2.5;
+      const unitShort = zakatUnit === 'liter' ? 'liter' : 'kg';
+      const totalTakaran = +(jiwa * perJiwaTakaran).toFixed(1);
+      const totalRp = Math.round(jiwa * perJiwaTakaran * harga);
+      const summary = [
+        'Estimasi Zakat Fitrah (Sajadah)',
+        `• Jumlah jiwa: ${jiwa}`,
+        `• Takaran: ${String(perJiwaTakaran).replace('.', ',')} ${unitShort}/jiwa (total ${String(totalTakaran).replace('.', ',')} ${unitShort})`,
+        `• Harga beras: ${formatRupiah(harga)}/${unitShort}`,
+        `• Per jiwa: ${formatRupiah(perJiwaTakaran * harga)}`,
+        `• Total: ${formatRupiah(totalRp)}`
+      ].join('\n');
+      copySummaryText(summary, 'Ringkasan zakat disalin');
+    });
+
+    document.getElementById('btn-copy-fidyah')?.addEventListener('click', () => {
+      const hari = Math.max(0, Number(fidyahHariEl?.value) || 0);
+      const harga = Math.max(0, Number(fidyahHargaEl?.value) || 0);
+      const summary = [
+        'Estimasi Fidyah (Sajadah)',
+        `• Jumlah hari: ${hari} hari`,
+        `• Biaya makan/hari: ${formatRupiah(harga)}`,
+        `• Total Fidyah: ${formatRupiah(hari * harga)}`
+      ].join('\n');
+      copySummaryText(summary, 'Ringkasan fidyah disalin');
+    });
+
+    // Kalkulator Target Khatam Al-Qur'an
+    const MUSHAF_PAGES = 604;
+    let khatamTarget = Number(localStorage.getItem('sajadah_khatam_target')) || 1;
+    if (![1, 2, 3].includes(khatamTarget)) khatamTarget = 1;
+    const khatamDaysEl = document.getElementById('khatam-days');
+    if (khatamDaysEl) {
+      khatamDaysEl.value = localStorage.getItem('sajadah_khatam_days') || '30';
+    }
+
+    function renderKhatam() {
+      const days = Math.max(1, Math.min(60, Number(khatamDaysEl?.value) || 30));
+      const totalPages = MUSHAF_PAGES * khatamTarget;
+      const perDay = Math.ceil(totalPages / days);
+      const perPrayer = (totalPages / days / 5).toFixed(1).replace('.', ',');
+
+      document.querySelectorAll('#khatam-pills .khatam-pill').forEach((p) => {
+        p.classList.toggle('active', Number(p.dataset.khatam) === khatamTarget);
+      });
+      const pdEl = document.getElementById('khatam-per-day');
+      const ppEl = document.getElementById('khatam-per-prayer');
+      const tpEl = document.getElementById('khatam-total-pages');
+      if (pdEl) pdEl.textContent = `${perDay} hal`;
+      if (ppEl) ppEl.textContent = `${perPrayer} hal`;
+      if (tpEl) tpEl.textContent = `${totalPages.toLocaleString('id-ID')} hal`;
+
+      localStorage.setItem('sajadah_khatam_target', String(khatamTarget));
+      localStorage.setItem('sajadah_khatam_days', String(days));
+    }
+
+    document.querySelectorAll('#khatam-pills .khatam-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        khatamTarget = Number(pill.dataset.khatam) || 1;
+        renderKhatam();
+      });
+    });
+    khatamDaysEl?.addEventListener('input', renderKhatam);
+    renderKhatam();
+
+    // Checklist Persiapan (Default berkategori + Custom item)
+    const PREP_DEFAULT_ITEMS = [
+      { label: 'Lunasi sisa hutang puasa (Qadha) tahun lalu', cat: 'Puasa' },
+      { label: 'Biasakan sholat fardhu tepat waktu & rawatib', cat: 'Ibadah' },
+      { label: 'Latihan puasa sunnah Senin-Kamis', cat: 'Puasa' },
+      { label: 'Mulai tilawah rutin 1–2 halaman per hari', cat: 'Ibadah' },
+      { label: 'Siapkan rencana menu sahur & berbuka sehat', cat: 'Pola Hidup' },
+      { label: 'Alokasikan anggaran zakat, infaq & sedekah', cat: 'Finansial' }
     ];
+
     let prepState = [];
     try {
       prepState = JSON.parse(localStorage.getItem('sajadah_prep_checklist') || '[]');
     } catch { prepState = []; }
-    if (!Array.isArray(prepState) || prepState.length !== PREP_ITEMS.length) {
-      prepState = PREP_ITEMS.map(() => false);
+    if (!Array.isArray(prepState) || prepState.length !== PREP_DEFAULT_ITEMS.length) {
+      prepState = PREP_DEFAULT_ITEMS.map(() => false);
+    }
+
+    let prepCustomItems = [];
+    try {
+      const savedCustom = JSON.parse(localStorage.getItem('sajadah_prep_custom_v1') || '[]');
+      if (Array.isArray(savedCustom)) {
+        prepCustomItems = savedCustom
+          .filter((x) => x && typeof x.label === 'string' && x.label.trim())
+          .map((x) => ({ label: x.label.trim(), done: Boolean(x.done) }));
+      }
+    } catch { prepCustomItems = []; }
+
+    function savePrepAll() {
+      localStorage.setItem('sajadah_prep_checklist', JSON.stringify(prepState));
+      localStorage.setItem('sajadah_prep_custom_v1', JSON.stringify(prepCustomItems));
     }
 
     function renderPrepChecklist() {
       const box = document.getElementById('prep-checklist');
       const textEl = document.getElementById('prep-progress-text');
+      const pctBadgeEl = document.getElementById('prep-progress-pct');
       const fillEl = document.getElementById('prep-progress-fill');
+      const bannerEl = document.getElementById('prep-complete-banner');
+      const kpiPctEl = document.getElementById('kpi-prep-pct');
+      const kpiCountEl = document.getElementById('kpi-prep-count');
       if (!box) return;
-      const doneCount = prepState.filter(Boolean).length;
-      if (textEl) textEl.textContent = `${doneCount} / ${PREP_ITEMS.length}`;
-      if (fillEl) fillEl.style.width = `${(doneCount / PREP_ITEMS.length) * 100}%`;
 
-      box.innerHTML = PREP_ITEMS.map((label, idx) => `
+      const totalCount = PREP_DEFAULT_ITEMS.length + prepCustomItems.length;
+      const doneCount = prepState.filter(Boolean).length + prepCustomItems.filter((x) => x.done).length;
+      const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
+
+      if (textEl) textEl.textContent = `${doneCount} / ${totalCount}`;
+      if (pctBadgeEl) pctBadgeEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (bannerEl) bannerEl.classList.toggle('hidden', totalCount === 0 || doneCount < totalCount);
+      if (kpiPctEl) kpiPctEl.textContent = `${pct}%`;
+      if (kpiCountEl) kpiCountEl.textContent = `${doneCount} / ${totalCount} siap`;
+      const hkPrep = document.getElementById('home-kpi-prep');
+      const hkPrepSub = document.getElementById('home-kpi-prep-sub');
+      if (hkPrep) hkPrep.textContent = `${pct}%`;
+      if (hkPrepSub) hkPrepSub.textContent = `${doneCount} / ${totalCount} siap`;
+
+      const defaultHtml = PREP_DEFAULT_ITEMS.map((item, idx) => `
         <label class="check-item ${prepState[idx] ? 'checked' : ''}">
-          <input type="checkbox" data-idx="${idx}" ${prepState[idx] ? 'checked' : ''} />
-          <span>${label}</span>
+          <input type="checkbox" data-kind="default" data-idx="${idx}" ${prepState[idx] ? 'checked' : ''} />
+          <div class="check-item-body">
+            <span class="check-item-label">${escapeHtml(item.label)}</span>
+            <span class="check-cat-pill">${escapeHtml(item.cat)}</span>
+          </div>
         </label>
       `).join('');
+
+      const customHtml = prepCustomItems.map((item, idx) => `
+        <div class="check-item ${item.done ? 'checked' : ''}" style="cursor:default;">
+          <label style="display:flex; align-items:center; gap:10px; flex:1; min-width:0; cursor:pointer;">
+            <input type="checkbox" data-kind="custom" data-idx="${idx}" ${item.done ? 'checked' : ''} />
+            <div class="check-item-body">
+              <span class="check-item-label">${escapeHtml(item.label)}</span>
+              <span class="check-cat-pill">Pribadi</span>
+            </div>
+          </label>
+          <button type="button" class="check-del-btn" data-del-custom="${idx}" title="Hapus item" aria-label="Hapus item">×</button>
+        </div>
+      `).join('');
+
+      box.innerHTML = defaultHtml + customHtml;
 
       box.querySelectorAll('input[type="checkbox"]').forEach((chk) => {
         chk.addEventListener('change', (e) => {
           const i = Number(e.target.dataset.idx);
-          prepState[i] = e.target.checked;
-          localStorage.setItem('sajadah_prep_checklist', JSON.stringify(prepState));
+          if (e.target.dataset.kind === 'custom') {
+            if (prepCustomItems[i]) prepCustomItems[i].done = e.target.checked;
+          } else {
+            prepState[i] = e.target.checked;
+          }
+          savePrepAll();
           renderPrepChecklist();
+        });
+      });
+
+      box.querySelectorAll('[data-del-custom]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const i = Number(btn.dataset.delCustom);
+          prepCustomItems.splice(i, 1);
+          savePrepAll();
+          renderPrepChecklist();
+          showToast('Target pribadi dihapus', 1400);
         });
       });
     }
     renderPrepChecklist();
 
-    // Kalkulator Zakat Fitrah
-    const zakatJiwaEl = document.getElementById('zakat-jiwa');
-    const zakatBerasEl = document.getElementById('zakat-beras');
-    const zakatTotalEl = document.getElementById('zakat-total');
+    document.getElementById('prep-add-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('prep-add-input');
+      const label = (input?.value || '').trim();
+      if (!label) return;
+      prepCustomItems.push({ label, done: false });
+      if (input) input.value = '';
+      savePrepAll();
+      renderPrepChecklist();
+      showToast('Target persiapan ditambahkan', 1400);
+    });
 
-    function calcZakatFitrah() {
-      const jiwa = Math.max(0, Number(zakatJiwaEl?.value) || 0);
-      const beras = Math.max(0, Number(zakatBerasEl?.value) || 0);
-      const total = Math.round(jiwa * 2.5 * beras);
-      if (zakatTotalEl) {
-        zakatTotalEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+    document.getElementById('btn-prep-reset')?.addEventListener('click', () => {
+      if (confirm('Reset seluruh centang checklist persiapan?')) {
+        prepState = PREP_DEFAULT_ITEMS.map(() => false);
+        prepCustomItems = prepCustomItems.map((x) => ({ ...x, done: false }));
+        savePrepAll();
+        renderPrepChecklist();
+        showToast('Checklist direset');
       }
-      localStorage.setItem('sajadah_zakat_jiwa', String(jiwa || 1));
-      localStorage.setItem('sajadah_zakat_beras', String(beras || 16000));
+    });
+
+    // Pintasan dari Ramadhan ke Doa (filter Puasa & Ramadhan)
+    function openRamadhanDoas() {
+      switchTab('doa');
+      const puasaChip = document.querySelector('#doa-quick-chips .doa-qchip[data-quick="puasa"]');
+      if (puasaChip) puasaChip.click();
     }
-    if (zakatJiwaEl) zakatJiwaEl.value = localStorage.getItem('sajadah_zakat_jiwa') || '1';
-    if (zakatBerasEl) zakatBerasEl.value = localStorage.getItem('sajadah_zakat_beras') || '16000';
-    zakatJiwaEl?.addEventListener('input', calcZakatFitrah);
-    zakatBerasEl?.addEventListener('input', calcZakatFitrah);
-    calcZakatFitrah();
+    document.getElementById('btn-ramadhan-to-doa')?.addEventListener('click', openRamadhanDoas);
+    document.getElementById('btn-ramadhan-to-doa')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openRamadhanDoas();
+      }
+    });
 
     /* === KUMPULAN DOA (EQURAN.ID 227 DOA + FALLBACK + KATEGORI + FAVORIT + PAGING) === */
     const FALLBACK_DOAS = [
