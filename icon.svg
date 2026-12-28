@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    
+    <filter id="paperShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1F2921" flood-opacity="0.18" />
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1F2921" flood-opacity="0.14" />
+    </filter>
+    <linearGradient id="creamPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F4" />
+      <stop offset="100%" stop-color="#EDE9E0" />
+    </linearGradient>
+    <linearGradient id="sagePaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B7F6E" />
+      <stop offset="100%" stop-color="#4E6652" />
+    </linearGradient>
+    <linearGradient id="goldPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6C994" />
+      <stop offset="100%" stop-color="#B08D57" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="512" height="512" rx="112" fill="url(#creamPaper)" />
+
+  
+  <path d="M256 76c-46 54-136 96-136 188v172h272V264c0-92-90-134-136-188z" fill="url(#sagePaper)" filter="url(#paperShadow)" />
+
+  
+  <path d="M256 126c-34 40-96 72-96 142v168h192V268c0-70-62-102-96-142z" fill="url(#creamPaper)" filter="url(#softShadow)" />
+
+  
+  <path d="M256 172c-22 28-62 50-62 100v164h124V272c0-50-40-72-62-100z" fill="url(#sagePaper)" opacity="0.92" filter="url(#softShadow)" />
+
+  
+  <path d="M266 218a34 34 0 1 0 12 64 26 26 0 1 1-12-64z" fill="url(#goldPaper)" filter="url(#softShadow)" />
+  <circle cx="278" cy="240" r="8" fill="#F6E6C9" />
+</svg>
