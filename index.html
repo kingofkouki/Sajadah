@@ -1052,12 +1052,207 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* === KUMPULAN DOA (SEARCH + PAGING) === */
-    .doa-toolbar {
+    /* === KUMPULAN DOA (PROFESIONAL: HERO + FILTER KATEGORI + FAVORIT + PAGING) === */
+    .doa-hero {
+      background: linear-gradient(135deg, #4E6652 0%, #3E5341 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .doa-hero-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .doa-hero-main h2 {
+      font-size: 1.24rem;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .doa-hero-main p {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      opacity: 0.9;
+      margin: 0 0 10px;
+    }
+
+    .doa-source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #F6E6C9;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .doa-hero-stat {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 82px;
+      flex-shrink: 0;
+    }
+
+    .doa-hero-stat-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #F6E6C9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .doa-hero-stat-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .doa-hero-stat-sub {
+      font-size: 0.64rem;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .doa-controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      gap: 10px;
+    }
+
+    .doa-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .doa-search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .doa-search-wrap .input-field {
+      padding-left: 38px;
+      padding-right: 36px;
+      border-radius: 12px;
+    }
+
+    .doa-search-clear {
+      position: absolute;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .doa-search-clear.show {
+      display: grid;
+    }
+
+    .doa-filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 122px;
       gap: 8px;
-      margin-top: 10px;
+    }
+
+    .doa-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .doa-select-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-left: 2px;
+    }
+
+    .doa-select-wrap .input-field {
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .doa-quick-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .doa-quick-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .doa-qchip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .doa-qchip:active {
+      transform: translateY(1px);
+    }
+
+    .doa-qchip.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .doa-qchip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #141916;
     }
 
     .doa-meta-row {
@@ -1065,74 +1260,310 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
       font-size: 0.74rem;
       color: var(--text-muted);
     }
 
-    .doa-source-badge {
-      display: inline-flex;
+    .doa-meta-actions {
+      display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .doa-text-btn {
+      border: none;
+      background: transparent;
+      color: var(--gold-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .doa-text-btn:hover {
       background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-      color: var(--sage);
+    }
+
+    [data-theme="dark"] .doa-text-btn {
+      color: var(--gold);
     }
 
     .doa-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 12px;
     }
 
     .doa-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      box-shadow: var(--shadow);
+      gap: 10px;
+      box-shadow: var(--paper-shadow);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .doa-card:hover {
+      border-color: rgba(176, 141, 87, 0.35);
     }
 
     .doa-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .doa-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .doa-num-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(78, 102, 82, 0.14), rgba(176, 141, 87, 0.14));
+      border: 1px solid rgba(176, 141, 87, 0.28);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .doa-num-badge {
+      color: var(--gold);
+      background: linear-gradient(135deg, rgba(108, 139, 113, 0.22), rgba(212, 175, 106, 0.16));
+      border-color: rgba(212, 175, 106, 0.32);
+    }
+
+    .doa-title-wrap {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .doa-title {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      color: var(--sage);
+      color: var(--text-primary);
       line-height: 1.35;
+    }
+
+    .doa-group-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-theme="dark"] .doa-group-pill {
+      color: var(--gold);
+    }
+
+    .doa-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .doa-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .doa-icon-btn:hover {
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    .doa-icon-btn.fav-active {
+      background: rgba(176, 141, 87, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    [data-theme="dark"] .doa-icon-btn.fav-active {
+      background: rgba(212, 175, 106, 0.2);
+      color: var(--gold);
+    }
+
+    .doa-arab-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-right: 3px solid rgba(176, 141, 87, 0.6);
+      border-radius: 12px;
+      padding: 14px 16px;
     }
 
     .doa-arab {
       font-family: var(--font-arab);
       font-size: 1.62rem;
-      line-height: 2.05;
+      line-height: 2.15;
       text-align: right;
       direction: rtl;
       color: var(--text-primary);
     }
 
     .doa-latin {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--sage);
       font-style: italic;
-      line-height: 1.48;
+      line-height: 1.55;
+      padding: 0 2px;
+    }
+
+    [data-theme="dark"] .doa-latin {
+      color: #A9C9AE;
     }
 
     .doa-arti {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      opacity: 0.9;
+      line-height: 1.58;
+      padding: 8px 12px;
+      border-left: 2px solid var(--border);
+    }
+
+    .doa-arti-label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      line-height: 1.5;
+      margin-bottom: 2px;
+    }
+
+    .doa-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .doa-ref {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .doa-ref summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--sage);
+      list-style: none;
+      user-select: none;
+    }
+
+    .doa-ref summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .doa-ref summary::before {
+      content: '▸';
+      font-size: 0.72rem;
+      transition: transform 0.18s ease;
+    }
+
+    .doa-ref[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    [data-theme="dark"] .doa-ref summary {
+      color: var(--gold);
+    }
+
+    .doa-ref-body {
+      margin-top: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+      color: var(--text-muted);
+    }
+
+    .doa-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .doa-tag {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .doa-tag:hover {
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    .doa-empty-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doa-paging-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
     }
 
     .doa-paging {
@@ -1140,9 +1571,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+    }
+
+    .doa-paging-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .paging-btn {
@@ -1150,7 +1585,7 @@
       background: var(--surface-soft);
       color: var(--text-primary);
       border-radius: 10px;
-      padding: 7px 14px;
+      padding: 8px 14px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -1163,15 +1598,44 @@
     }
 
     .paging-btn:disabled {
-      opacity: 0.45;
+      opacity: 0.42;
       cursor: not-allowed;
     }
 
     .paging-info {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .paging-sub {
+      font-size: 0.68rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 480px) {
+      .doa-hero {
+        padding: 15px 16px;
+      }
+
+      .doa-filter-grid {
+        grid-template-columns: 1fr 104px;
+      }
+
+      .doa-card {
+        padding: 14px;
+      }
+
+      .doa-arab-box {
+        padding: 12px;
+      }
+
+      .paging-btn {
+        padding: 7px 10px;
+        font-size: 0.74rem;
+      }
     }
 
     /* BOTTOM NAV (5 kolom: Beranda, Al-Qur'an, Sholat, Ramadhan, Tentang) */
@@ -1745,7 +2209,7 @@
         <section class="tab-panel active" id="tab-beranda">
           <div class="hero-card">
             <h2>Sajadah</h2>
-            <p>Tempat tenang menata ibadah &amp; menyambut Ramadhan</p>
+            <p>Kuatkan niat, jaga istiqamah—jadikan hari ini lebih dekat kepada-Nya.</p>
             <div class="hero-date">
               <span id="hero-date-masehi">Memuat tanggal...</span>
               <span>•</span>
@@ -2076,31 +2540,81 @@
           </div>
         </section>
 
-        <!-- TAB: KUMPULAN DOA (API + PENCARIAN + PAGING) -->
+        <!-- TAB: KUMPULAN DOA (EQURAN.ID 227 DOA + KATEGORI + FAVORIT + PAGING) -->
         <section class="tab-panel" id="tab-doa">
-          <div class="card">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <h2>Kumpulan Doa Harian</h2>
-              <span class="doa-source-badge" id="doa-source-badge">Sumber: API Terpercaya</span>
+          <div class="doa-hero">
+            <div class="doa-hero-main">
+              <h2>Kumpulan Doa</h2>
+              <p>Doa &amp; dzikir harian lengkap dengan Arab, latin, arti, dan sumber riwayat.</p>
+              <span class="doa-source-badge" id="doa-source-badge">Sumber: Memuat...</span>
             </div>
-            <p class="muted">Dilengkapi teks Arab, latin, arti bahasa Indonesia, pencarian cepat, dan halaman (paging).</p>
-            <div class="doa-toolbar">
-              <input type="text" id="doa-search" class="input-field" placeholder="Cari doa (contoh: makan, tidur, safar, ramadhan)..." />
-              <div class="doa-meta-row">
-                <span id="doa-count-text">Memuat daftar doa...</span>
+            <div class="doa-hero-stat" aria-live="polite">
+              <div class="doa-hero-stat-num" id="doa-total-stat">--</div>
+              <div class="doa-hero-stat-label">Doa</div>
+              <div class="doa-hero-stat-sub" id="doa-group-stat">-- kategori</div>
+            </div>
+          </div>
+
+          <div class="doa-controls-card">
+            <div class="doa-search-wrap">
+              <span class="doa-search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </span>
+              <input type="text" id="doa-search" class="input-field" placeholder="Cari doa, tag, atau kata kunci (contoh: tidur, safar, rezeki)..." aria-label="Cari doa" />
+              <button type="button" id="btn-doa-clear" class="doa-search-clear" title="Hapus pencarian" aria-label="Hapus pencarian">×</button>
+            </div>
+
+            <div class="doa-filter-grid">
+              <div class="doa-select-wrap">
+                <label class="doa-select-label" for="doa-group-select">Kategori</label>
+                <select id="doa-group-select" class="input-field" aria-label="Filter kategori doa">
+                  <option value="">Semua Kategori</option>
+                </select>
+              </div>
+              <div class="doa-select-wrap">
+                <label class="doa-select-label" for="doa-page-size">Per Halaman</label>
+                <select id="doa-page-size" class="input-field" aria-label="Jumlah doa per halaman">
+                  <option value="5">5 doa</option>
+                  <option value="10" selected>10 doa</option>
+                  <option value="20">20 doa</option>
+                  <option value="50">50 doa</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="doa-quick-chips" id="doa-quick-chips" role="tablist" aria-label="Filter cepat doa">
+              <button type="button" class="doa-qchip active" data-quick="all">Semua</button>
+              <button type="button" class="doa-qchip" data-quick="fav">Favorit</button>
+              <button type="button" class="doa-qchip" data-quick="tidur">Tidur</button>
+              <button type="button" class="doa-qchip" data-quick="makan">Makan</button>
+              <button type="button" class="doa-qchip" data-quick="shalat">Shalat</button>
+              <button type="button" class="doa-qchip" data-quick="perjalanan">Perjalanan</button>
+              <button type="button" class="doa-qchip" data-quick="puasa">Puasa &amp; Ramadhan</button>
+              <button type="button" class="doa-qchip" data-quick="dzikir">Dzikir &amp; Istighfar</button>
+            </div>
+
+            <div class="doa-meta-row">
+              <span id="doa-count-text">Memuat daftar doa...</span>
+              <div class="doa-meta-actions">
+                <button type="button" class="doa-text-btn hidden" id="btn-doa-reset">Reset Filter</button>
                 <button type="button" class="chip-btn" id="btn-doa-reload" title="Muat ulang dari API">Muat Ulang</button>
               </div>
             </div>
           </div>
 
           <div class="doa-list" id="doa-list">
-            <div class="card muted">Memuat kumpulan doa dari API terpercaya...</div>
+            <div class="doa-empty-card">Memuat kumpulan doa...</div>
           </div>
 
-          <div class="card" style="padding:12px 14px;">
-            <div class="doa-paging" style="margin-top:0; padding-top:0; border-top:none;">
+          <div class="doa-paging-card">
+            <div class="doa-paging">
               <button type="button" class="paging-btn" id="btn-doa-prev">← Sebelumnya</button>
-              <span class="paging-info" id="doa-page-info">Hal 1 / 1</span>
+              <div class="doa-paging-center">
+                <span class="paging-info" id="doa-page-info">Hal 1 / 1</span>
+                <span class="paging-sub" id="doa-range-info">0–0 dari 0</span>
+              </div>
               <button type="button" class="paging-btn" id="btn-doa-next">Berikutnya →</button>
             </div>
           </div>
@@ -2450,16 +2964,30 @@
       });
     });
 
+    let savedQuranScrollTop = 0;
+
     /* === NAVIGASI TAB === */
     function switchTab(tabId) {
+      const mainScroll = document.getElementById('main-scroll');
+      const wasQuranDetail = isQuranDetailActive();
+      if (wasQuranDetail && tabId !== 'quran' && mainScroll) {
+        savedQuranScrollTop = mainScroll.scrollTop;
+      }
+
       document.querySelectorAll('.tab-panel').forEach((panel) => {
         panel.classList.toggle('active', panel.id === `tab-${tabId}`);
       });
       document.querySelectorAll('.nav-btn, .sidebar-nav-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
-      const mainScroll = document.getElementById('main-scroll');
-      if (mainScroll) mainScroll.scrollTop = 0;
+
+      if (mainScroll) {
+        if (tabId === 'quran' && isQuranDetailActive() && !wasQuranDetail) {
+          mainScroll.scrollTop = savedQuranScrollTop;
+        } else {
+          mainScroll.scrollTop = 0;
+        }
+      }
     }
 
     document.querySelectorAll('.nav-btn, .sidebar-nav-btn').forEach((btn) => {
@@ -2701,6 +3229,9 @@
     async function openSurah(nomor) {
       stopAudio();
       stopAutoScroll();
+      savedQuranScrollTop = 0;
+      const mainScroll = document.getElementById('main-scroll');
+      if (mainScroll) mainScroll.scrollTop = 0;
       document.getElementById('quran-list-view').classList.add('hidden');
       document.getElementById('quran-detail-view').classList.remove('hidden');
       document.getElementById('surah-verses').innerHTML = '<div class="card muted">Memuat ayat...</div>';
@@ -2767,11 +3298,18 @@ ${ayat.teksArab}
       }
     }
 
+    function isQuranDetailActive() {
+      const tabQuran = document.getElementById('tab-quran');
+      const detailView = document.getElementById('quran-detail-view');
+      return Boolean(tabQuran?.classList.contains('active') && detailView && !detailView.classList.contains('hidden'));
+    }
+
     function stopAutoScroll() {
       if (autoScrollTimer) {
         clearInterval(autoScrollTimer);
         autoScrollTimer = null;
       }
+      scrollAccumulator = 0;
       document.getElementById('btn-autoscroll')?.classList.remove('active');
       const icon = document.getElementById('autoscroll-icon');
       if (icon) icon.innerHTML = '<polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/>';
@@ -2822,6 +3360,7 @@ ${ayat.teksArab}
     document.getElementById('btn-quran-back')?.addEventListener('click', () => {
       stopAutoScroll();
       stopAudio();
+      savedQuranScrollTop = 0;
       document.getElementById('quran-detail-view').classList.add('hidden');
       document.getElementById('quran-list-view').classList.remove('hidden');
     });
@@ -2835,12 +3374,18 @@ ${ayat.teksArab}
     });
     document.getElementById('btn-autoscroll')?.addEventListener('click', (e) => {
       if (autoScrollTimer) return stopAutoScroll();
+      if (!isQuranDetailActive()) return;
+      const main = document.getElementById('main-scroll');
+      if (!main) return;
       e.currentTarget.classList.add('active');
       const icon = document.getElementById('autoscroll-icon');
       if (icon) icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
-      const main = document.getElementById('main-scroll');
       scrollAccumulator = 0;
       autoScrollTimer = setInterval(() => {
+        if (!isQuranDetailActive()) return;
+        if (main.scrollTop + main.clientHeight >= main.scrollHeight - 1) {
+          return stopAutoScroll();
+        }
         const baseSpeed = SCROLL_SPEED_LEVELS[scrollSpeedLevel - 1] || 0.8;
         const adaptiveFactor = isMushafMode ? 0.72 : 1.0;
         scrollAccumulator += baseSpeed * adaptiveFactor;
@@ -2968,80 +3513,176 @@ ${ayat.teksArab}
     zakatBerasEl?.addEventListener('input', calcZakatFitrah);
     calcZakatFitrah();
 
-    /* === KUMPULAN DOA (API TERPERCAYA + FALLBACK LOKAL + PENCARIAN + PAGING) === */
+    /* === KUMPULAN DOA (EQURAN.ID 227 DOA + FALLBACK + KATEGORI + FAVORIT + PAGING) === */
     const FALLBACK_DOAS = [
       {
         id: 'f1',
         doa: 'Niat Puasa Ramadhan',
         ayat: 'نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هٰذِهِ السَّنَةِ لِلّٰهِ تَعَالَى',
         latin: 'Nawaitu shauma ghadin ‘an adā’i fardhi syahri ramadhāna hādzihis sanati lillāhi ta‘ālā.',
-        artinya: 'Aku berniat puasa esok hari untuk menunaikan kewajiban di bulan Ramadhan tahun ini karena Allah Ta’ala.'
+        artinya: 'Aku berniat puasa esok hari untuk menunaikan kewajiban di bulan Ramadhan tahun ini karena Allah Ta’ala.',
+        grup: 'Doa Terkait Puasa',
+        tag: ['puasa', 'ramadhan'],
+        tentang: 'Niat puasa Ramadhan dibaca pada malam hari sebelum terbit fajar.'
       },
       {
         id: 'f2',
         doa: 'Doa Berbuka Puasa',
         ayat: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ',
         latin: 'Dzahabazh zhama’u wabtallatil ‘urūqu, wa tsabatal ajru in syā’allāh.',
-        artinya: 'Telah hilang rasa haus, telah basah urat-urat, dan telah tetap pahala insya Allah.'
+        artinya: 'Telah hilang rasa haus, telah basah urat-urat, dan telah tetap pahala insya Allah.',
+        grup: 'Doa Terkait Puasa',
+        tag: ['puasa', 'buka'],
+        tentang: 'HR. Abu Daud no. 2357 (hasan).'
       },
       {
         id: 'f3',
         doa: 'Doa Malam Lailatul Qadar',
         ayat: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',
         latin: 'Allāhumma innaka ‘afuwwun tuhibbul ‘afwa fa‘fu ‘annī.',
-        artinya: 'Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai permintaan maaf, maka maafkanlah aku.'
+        artinya: 'Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai permintaan maaf, maka maafkanlah aku.',
+        grup: 'Doa Terkait Ramadhan',
+        tag: ['ramadhan', 'lailatul qadar'],
+        tentang: 'HR. Tirmidzi no. 3513, Ibnu Majah no. 3850.'
       },
       {
         id: 'f4',
         doa: 'Doa Menyambut Bulan Ramadhan',
         ayat: 'اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالإِيمَانِ، وَالسَّلاَمَةِ وَالإِسْلاَمِ، رَبِّي وَرَبُّكَ اللَّهُ',
         latin: 'Allāhumma ahillahu ‘alainā bil yumni wal īmān, was salāmati wal islām, rabbī wa rabbukallāh.',
-        artinya: 'Ya Allah, tampakkanlah bulan ini kepada kami dengan keberkahan dan keimanan, keselamatan dan Islam. Tuhanku dan Tuhanmu adalah Allah.'
+        artinya: 'Ya Allah, tampakkanlah bulan ini kepada kami dengan keberkahan dan keimanan, keselamatan dan Islam. Tuhanku dan Tuhanmu adalah Allah.',
+        grup: 'Doa Terkait Ramadhan',
+        tag: ['ramadhan', 'hilal'],
+        tentang: 'HR. Tirmidzi no. 3451.'
       },
       {
         id: 'f5',
         doa: 'Doa Sebelum Makan',
         ayat: 'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ',
         latin: 'Allāhumma bārik lanā fīmā razaqtanā wa qinā ‘adzāban nār.',
-        artinya: 'Ya Allah, berkahilah kami dalam rezeki yang telah Engkau berikan kepada kami dan peliharalah kami dari siksa api neraka.'
+        artinya: 'Ya Allah, berkahilah kami dalam rezeki yang telah Engkau berikan kepada kami dan peliharalah kami dari siksa api neraka.',
+        grup: 'Doa Terkait Makan',
+        tag: ['makan', 'harian'],
+        tentang: 'HR. Ath-Thabrani.'
       },
       {
         id: 'f6',
         doa: 'Doa Sesudah Makan',
         ayat: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ',
         latin: 'Alhamdulillāhilladzī ath‘amanā wa saqānā wa ja‘alanā muslimīn.',
-        artinya: 'Segala puji bagi Allah yang telah memberi kami makan dan minum, serta menjadikan kami termasuk golongan orang-orang muslim.'
+        artinya: 'Segala puji bagi Allah yang telah memberi kami makan dan minum, serta menjadikan kami termasuk golongan orang-orang muslim.',
+        grup: 'Doa Terkait Makan',
+        tag: ['makan', 'harian'],
+        tentang: 'HR. Abu Daud no. 3850, Tirmidzi no. 3457.'
       }
     ];
 
-    const DOA_PAGE_SIZE = 5;
+    const DOA_CACHE_KEY = 'sajadah_doa_cache_v2';
+    const DOA_FAV_KEY = 'sajadah_doa_favs';
+    const DOA_PAGESIZE_KEY = 'sajadah_doa_page_size';
+
+    const DOA_QUICK_MATCH = {
+      tidur: (d) => /tidur|bangun/.test(`${d.grup} ${d.doa} ${d.tag.join(' ')}`.toLowerCase()),
+      makan: (d) => /makan|minum/.test(`${d.grup} ${d.doa} ${d.tag.join(' ')}`.toLowerCase()),
+      shalat: (d) => /shalat|sholat|wudhu|adzan|masjid|sujud|ruku|iftitah|tasyahud/.test(`${d.grup} ${d.doa} ${d.tag.join(' ')}`.toLowerCase()),
+      perjalanan: (d) => /perjalanan|safar|kendaraan|berpergian|bepergian/.test(`${d.grup} ${d.doa} ${d.tag.join(' ')}`.toLowerCase()),
+      puasa: (d) => /puasa|ramadhan|buka|sahur|lailatul|hari raya|idul/.test(`${d.grup} ${d.doa} ${d.tag.join(' ')}`.toLowerCase()),
+      dzikir: (d) => /dzikir|istighfar|taubat|tasbih|tahmid|takbir|salawat|shalawat/.test(`${d.grup} ${d.doa} ${d.tag.join(' ')}`.toLowerCase())
+    };
+
     let allDoas = [];
     let filteredDoas = [];
     let doaCurrentPage = 1;
+    let doaSelectedGroup = '';
+    let doaQuickFilter = 'all';
+    let doaPageSize = Number(localStorage.getItem(DOA_PAGESIZE_KEY)) || 10;
+    if (![5, 10, 20, 50].includes(doaPageSize)) doaPageSize = 10;
+
+    let doaFavorites = new Set();
+    try {
+      const savedFavs = JSON.parse(localStorage.getItem(DOA_FAV_KEY) || '[]');
+      if (Array.isArray(savedFavs)) doaFavorites = new Set(savedFavs.map(String));
+    } catch {}
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function saveDoaFavorites() {
+      localStorage.setItem(DOA_FAV_KEY, JSON.stringify([...doaFavorites]));
+    }
 
     function normalizeDoaItem(item, idx) {
+      const rawTags = Array.isArray(item.tag) ? item.tag : [];
       return {
-        id: item.id || String(idx + 1),
-        doa: item.doa || item.judul || item.title || 'Doa Harian',
-        ayat: item.ayat || item.arab || '',
-        latin: item.latin || item.transliteration || '',
-        artinya: item.artinya || item.terjemah || item.arti || ''
+        id: String(item.id || idx + 1),
+        doa: String(item.nama || item.doa || item.judul || item.title || 'Doa Harian').trim(),
+        ayat: String(item.ar || item.ayat || item.arab || '').trim(),
+        latin: String(item.tr || item.latin || item.transliteration || '').trim(),
+        artinya: String(item.idn || item.artinya || item.terjemah || item.arti || '').trim(),
+        grup: String(item.grup || item.group || item.kategori || 'Doa Harian').trim(),
+        tentang: String(item.tentang || item.sumber || item.riwayat || '').trim(),
+        tag: rawTags.map((t) => String(t).trim()).filter(Boolean)
       };
+    }
+
+    function populateDoaGroups() {
+      const selectEl = document.getElementById('doa-group-select');
+      const totalStatEl = document.getElementById('doa-total-stat');
+      const groupStatEl = document.getElementById('doa-group-stat');
+      const counts = new Map();
+      allDoas.forEach((d) => {
+        const g = d.grup || 'Doa Harian';
+        counts.set(g, (counts.get(g) || 0) + 1);
+      });
+      const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'id'));
+
+      if (totalStatEl) totalStatEl.textContent = String(allDoas.length);
+      if (groupStatEl) groupStatEl.textContent = `${sorted.length} kategori`;
+
+      if (selectEl) {
+        const prev = doaSelectedGroup;
+        selectEl.innerHTML = `<option value="">Semua Kategori (${allDoas.length})</option>` +
+          sorted.map(([g, c]) => `<option value="${escapeHtml(g)}">${escapeHtml(g)} (${c})</option>`).join('');
+        selectEl.value = counts.has(prev) ? prev : '';
+        doaSelectedGroup = selectEl.value;
+      }
+      updateQuickChipLabels();
+    }
+
+    function updateQuickChipLabels() {
+      const favBtn = document.querySelector('.doa-qchip[data-quick="fav"]');
+      if (favBtn) {
+        const count = allDoas.filter((d) => doaFavorites.has(d.id)).length;
+        favBtn.textContent = count > 0 ? `Favorit (${count})` : 'Favorit';
+      }
+    }
+
+    function syncDoaPageSizeUI() {
+      const sizeEl = document.getElementById('doa-page-size');
+      if (sizeEl) sizeEl.value = String(doaPageSize);
     }
 
     async function fetchDoas(forceReload = false) {
       const badgeEl = document.getElementById('doa-source-badge');
       const listEl = document.getElementById('doa-list');
-      const cacheKey = 'sajadah_doa_cache_v1';
 
       if (!forceReload) {
-        const cached = localStorage.getItem(cacheKey);
+        const cached = localStorage.getItem(DOA_CACHE_KEY);
         if (cached) {
           try {
             const parsed = JSON.parse(cached);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              allDoas = parsed;
-              if (badgeEl) badgeEl.textContent = 'Sumber: API (Cache)';
+            const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.data) ? parsed.data : []);
+            const sourceLabel = parsed?.label || 'Sumber: EQuran.id';
+            if (items.length > 0) {
+              allDoas = items.map(normalizeDoaItem);
+              if (badgeEl) badgeEl.textContent = `${sourceLabel} (Cache)`;
+              populateDoaGroups();
               applyDoaFilter();
               return;
             }
@@ -3049,11 +3690,11 @@ ${ayat.teksArab}
         }
       }
 
-      if (listEl) listEl.innerHTML = '<div class="card muted">Memuat kumpulan doa dari API terpercaya...</div>';
+      if (listEl) listEl.innerHTML = '<div class="doa-empty-card">Memuat kumpulan doa...</div>';
 
       const endpoints = [
-        { url: 'https://doa-doa-api-ahmadramadhan.fly.dev/api', label: 'Sumber: Doa API' },
-        { url: 'https://open-api.my.id/api/doa', label: 'Sumber: Open-API.my.id' }
+        { url: 'https://equran.id/api/doa', label: 'Sumber: EQuran.id' },
+        { url: 'https://doa-doa-api-ahmadramadhan.fly.dev/api', label: 'Sumber: Doa API' }
       ];
 
       for (const ep of endpoints) {
@@ -3064,8 +3705,9 @@ ${ayat.teksArab}
           const rawList = Array.isArray(json) ? json : (Array.isArray(json.data) ? json.data : []);
           if (rawList.length > 0) {
             allDoas = rawList.map(normalizeDoaItem);
-            localStorage.setItem(cacheKey, JSON.stringify(allDoas));
+            localStorage.setItem(DOA_CACHE_KEY, JSON.stringify({ label: ep.label, data: allDoas }));
             if (badgeEl) badgeEl.textContent = ep.label;
+            populateDoaGroups();
             applyDoaFilter();
             return;
           }
@@ -3073,21 +3715,36 @@ ${ayat.teksArab}
       }
 
       // Fallback offline jika API sedang tidak terjangkau
-      allDoas = FALLBACK_DOAS;
+      allDoas = FALLBACK_DOAS.map(normalizeDoaItem);
       if (badgeEl) badgeEl.textContent = 'Sumber: Offline Cadangan';
+      populateDoaGroups();
       applyDoaFilter();
     }
 
     function applyDoaFilter() {
-      const q = (document.getElementById('doa-search')?.value || '').trim().toLowerCase();
-      filteredDoas = q
-        ? allDoas.filter(
-            (d) =>
-              d.doa.toLowerCase().includes(q) ||
-              d.latin.toLowerCase().includes(q) ||
-              d.artinya.toLowerCase().includes(q)
-          )
-        : allDoas.slice();
+      const searchEl = document.getElementById('doa-search');
+      const clearBtn = document.getElementById('btn-doa-clear');
+      const resetBtn = document.getElementById('btn-doa-reset');
+      const q = (searchEl?.value || '').trim().toLowerCase();
+
+      clearBtn?.classList.toggle('show', q.length > 0);
+      const hasActiveFilter = Boolean(q || doaSelectedGroup || doaQuickFilter !== 'all');
+      resetBtn?.classList.toggle('hidden', !hasActiveFilter);
+
+      filteredDoas = allDoas.filter((d) => {
+        if (doaSelectedGroup && d.grup !== doaSelectedGroup) return false;
+        if (doaQuickFilter === 'fav' && !doaFavorites.has(d.id)) return false;
+        if (doaQuickFilter !== 'all' && doaQuickFilter !== 'fav') {
+          const matcher = DOA_QUICK_MATCH[doaQuickFilter];
+          if (matcher && !matcher(d)) return false;
+        }
+        if (q) {
+          const hay = `${d.doa} ${d.latin} ${d.artinya} ${d.grup} ${d.tag.join(' ')} ${d.tentang}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
       doaCurrentPage = 1;
       renderDoaPage();
     }
@@ -3096,49 +3753,121 @@ ${ayat.teksArab}
       const listEl = document.getElementById('doa-list');
       const countEl = document.getElementById('doa-count-text');
       const pageInfoEl = document.getElementById('doa-page-info');
+      const rangeInfoEl = document.getElementById('doa-range-info');
       const prevBtn = document.getElementById('btn-doa-prev');
       const nextBtn = document.getElementById('btn-doa-next');
       if (!listEl) return;
 
       const total = filteredDoas.length;
-      const totalPages = Math.max(1, Math.ceil(total / DOA_PAGE_SIZE));
+      const totalPages = Math.max(1, Math.ceil(total / doaPageSize));
       if (doaCurrentPage > totalPages) doaCurrentPage = totalPages;
       if (doaCurrentPage < 1) doaCurrentPage = 1;
 
-      const start = (doaCurrentPage - 1) * DOA_PAGE_SIZE;
-      const slice = filteredDoas.slice(start, start + DOA_PAGE_SIZE);
+      const start = (doaCurrentPage - 1) * doaPageSize;
+      const slice = filteredDoas.slice(start, start + doaPageSize);
+      const showStart = total === 0 ? 0 : start + 1;
+      const showEnd = start + slice.length;
 
-      if (countEl) countEl.textContent = `${total} doa ditemukan`;
+      if (countEl) {
+        countEl.textContent = total === allDoas.length
+          ? `${total} doa tersedia`
+          : `${total} dari ${allDoas.length} doa cocok`;
+      }
       if (pageInfoEl) pageInfoEl.textContent = `Hal ${doaCurrentPage} / ${totalPages}`;
+      if (rangeInfoEl) rangeInfoEl.textContent = `${showStart}–${showEnd} dari ${total}`;
       if (prevBtn) prevBtn.disabled = doaCurrentPage <= 1;
       if (nextBtn) nextBtn.disabled = doaCurrentPage >= totalPages;
 
       if (slice.length === 0) {
-        listEl.innerHTML = '<div class="card muted">Doa tidak ditemukan. Coba kata kunci lain.</div>';
+        const emptyMsg = doaQuickFilter === 'fav'
+          ? 'Belum ada doa favorit. Tekan ikon pita pada kartu doa untuk menyimpannya.'
+          : 'Doa tidak ditemukan. Coba kata kunci atau kategori lain.';
+        listEl.innerHTML = `<div class="doa-empty-card">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" opacity="0.55">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <div>${emptyMsg}</div>
+        </div>`;
         return;
       }
 
-      listEl.innerHTML = slice.map((d, i) => `
-        <div class="doa-card">
+      listEl.innerHTML = slice.map((d, i) => {
+        const isFav = doaFavorites.has(d.id);
+        const refHtml = d.tentang
+          ? `<details class="doa-ref">
+              <summary>Sumber &amp; Keterangan</summary>
+              <div class="doa-ref-body">${escapeHtml(d.tentang)}</div>
+            </details>`
+          : '';
+        const tagsHtml = d.tag.length > 0
+          ? `<div class="doa-tags">${d.tag.map((t) => `<button type="button" class="doa-tag" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join('')}</div>`
+          : '';
+        const footerHtml = (refHtml || tagsHtml)
+          ? `<div class="doa-footer-meta">${refHtml}${tagsHtml}</div>`
+          : '';
+
+        return `
+        <article class="doa-card">
           <div class="doa-head">
-            <span class="doa-title">${start + i + 1}. ${d.doa}</span>
-            <button class="verse-mini-btn btn-copy-doa" type="button" data-idx="${start + i}" title="Salin Doa" aria-label="Salin Doa">⧉</button>
+            <div class="doa-head-left">
+              <span class="doa-num-badge">${start + i + 1}</span>
+              <div class="doa-title-wrap">
+                <span class="doa-title">${escapeHtml(d.doa)}</span>
+                <span class="doa-group-pill">${escapeHtml(d.grup)}</span>
+              </div>
+            </div>
+            <div class="doa-actions">
+              <button class="doa-icon-btn btn-fav-doa ${isFav ? 'fav-active' : ''}" type="button" data-id="${escapeHtml(d.id)}" title="${isFav ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}" aria-label="${isFav ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+              </button>
+              <button class="doa-icon-btn btn-copy-doa" type="button" data-idx="${start + i}" title="Salin Doa" aria-label="Salin Doa">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
           </div>
-          <div class="doa-arab">${d.ayat}</div>
-          <div class="doa-latin">${d.latin}</div>
-          <div class="doa-arti">${d.artinya}</div>
-        </div>
-      `).join('');
+          <div class="doa-arab-box">
+            <div class="doa-arab">${escapeHtml(d.ayat)}</div>
+          </div>
+          ${d.latin ? `<div class="doa-latin">${escapeHtml(d.latin)}</div>` : ''}
+          ${d.artinya ? `<div class="doa-arti"><span class="doa-arti-label">Artinya</span>${escapeHtml(d.artinya)}</div>` : ''}
+          ${footerHtml}
+        </article>`;
+      }).join('');
+
+      listEl.querySelectorAll('.btn-fav-doa').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          if (!id) return;
+          if (doaFavorites.has(id)) {
+            doaFavorites.delete(id);
+            showToast('Dihapus dari favorit', 1400);
+          } else {
+            doaFavorites.add(id);
+            showToast('Disimpan ke favorit', 1400);
+          }
+          saveDoaFavorites();
+          updateQuickChipLabels();
+          if (doaQuickFilter === 'fav') {
+            applyDoaFilter();
+          } else {
+            renderDoaPage();
+          }
+        });
+      });
 
       listEl.querySelectorAll('.btn-copy-doa').forEach((btn) => {
         btn.addEventListener('click', () => {
           const doa = filteredDoas[Number(btn.dataset.idx)];
           if (!doa) return;
-          const text = `${doa.doa}
-${doa.ayat}
-${doa.latin}
-
-"${doa.artinya}"`;
+          const parts = [doa.doa, doa.ayat];
+          if (doa.latin) parts.push(doa.latin);
+          if (doa.artinya) parts.push(`\n"${doa.artinya}"`);
+          if (doa.tentang) parts.push(`\nSumber: ${doa.tentang}`);
+          const text = parts.join('\n');
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text)
               .then(() => showToast('Doa disalin'))
@@ -3149,10 +3878,70 @@ ${doa.latin}
         });
       });
 
+      listEl.querySelectorAll('.doa-tag').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const searchEl = document.getElementById('doa-search');
+          if (searchEl) searchEl.value = btn.dataset.tag || '';
+          applyDoaFilter();
+          document.getElementById('main-scroll').scrollTop = 0;
+        });
+      });
+
       applyArabScale();
     }
 
+    syncDoaPageSizeUI();
+
     document.getElementById('doa-search')?.addEventListener('input', applyDoaFilter);
+    document.getElementById('btn-doa-clear')?.addEventListener('click', () => {
+      const searchEl = document.getElementById('doa-search');
+      if (searchEl) {
+        searchEl.value = '';
+        searchEl.focus();
+      }
+      applyDoaFilter();
+    });
+    document.getElementById('doa-group-select')?.addEventListener('change', (e) => {
+      doaSelectedGroup = e.target.value;
+      if (doaSelectedGroup && doaQuickFilter !== 'all') {
+        doaQuickFilter = 'all';
+        document.querySelectorAll('#doa-quick-chips .doa-qchip').forEach((c) => {
+          c.classList.toggle('active', c.dataset.quick === 'all');
+        });
+      }
+      applyDoaFilter();
+    });
+    document.getElementById('doa-page-size')?.addEventListener('change', (e) => {
+      const next = Number(e.target.value);
+      doaPageSize = [5, 10, 20, 50].includes(next) ? next : 10;
+      localStorage.setItem(DOA_PAGESIZE_KEY, String(doaPageSize));
+      doaCurrentPage = 1;
+      renderDoaPage();
+    });
+    document.querySelectorAll('#doa-quick-chips .doa-qchip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        doaQuickFilter = chip.dataset.quick || 'all';
+        document.querySelectorAll('#doa-quick-chips .doa-qchip').forEach((c) => {
+          c.classList.toggle('active', c === chip);
+        });
+        doaSelectedGroup = '';
+        const selectEl = document.getElementById('doa-group-select');
+        if (selectEl) selectEl.value = '';
+        applyDoaFilter();
+      });
+    });
+    document.getElementById('btn-doa-reset')?.addEventListener('click', () => {
+      const searchEl = document.getElementById('doa-search');
+      if (searchEl) searchEl.value = '';
+      doaSelectedGroup = '';
+      const selectEl = document.getElementById('doa-group-select');
+      if (selectEl) selectEl.value = '';
+      doaQuickFilter = 'all';
+      document.querySelectorAll('#doa-quick-chips .doa-qchip').forEach((c) => {
+        c.classList.toggle('active', c.dataset.quick === 'all');
+      });
+      applyDoaFilter();
+    });
     document.getElementById('btn-doa-reload')?.addEventListener('click', () => fetchDoas(true));
     document.getElementById('btn-doa-prev')?.addEventListener('click', () => {
       if (doaCurrentPage > 1) {
@@ -3162,7 +3951,7 @@ ${doa.latin}
       }
     });
     document.getElementById('btn-doa-next')?.addEventListener('click', () => {
-      const totalPages = Math.max(1, Math.ceil(filteredDoas.length / DOA_PAGE_SIZE));
+      const totalPages = Math.max(1, Math.ceil(filteredDoas.length / doaPageSize));
       if (doaCurrentPage < totalPages) {
         doaCurrentPage++;
         renderDoaPage();
