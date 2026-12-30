@@ -4935,6 +4935,21 @@
         </div>
         <button id="toggle-hero-mood" class="chip-btn" type="button">Otomatis</button>
       </div>
+      <div class="settings-section-label">Interaksi &amp; Umpan Balik</div>
+      <div class="settings-row">
+        <div>
+          <span>Getaran Haptik</span>
+          <div class="muted small" style="margin-top:2px;">Getaran halus saat menekan tombol</div>
+        </div>
+        <button id="toggle-haptic-btn" class="chip-btn" type="button" aria-pressed="true">Aktif</button>
+      </div>
+      <div class="settings-row">
+        <div>
+          <span>Suara Klik</span>
+          <div class="muted small" style="margin-top:2px;">Efek klik lembut saat menekan tombol</div>
+        </div>
+        <button id="toggle-click-sound-btn" class="chip-btn" type="button" aria-pressed="true">Aktif</button>
+      </div>
       <div class="settings-section-label">Tampilan &amp; Orientasi</div>
       <div class="settings-row">
         <div>
@@ -7593,6 +7608,7 @@ ${ayat.teksArab}
       localStorage.setItem(ORIENTATION_KEY, orientationMode);
       document.documentElement.setAttribute('data-orientation', orientationMode);
       syncOrientationUI();
+      syncFeedbackUI();
 
       if (orientationMode === 'auto') {
         try {
@@ -7614,6 +7630,7 @@ ${ayat.teksArab}
       } catch {}
 
       syncOrientationUI();
+      syncFeedbackUI();
       if (notify) {
         showToast(
           locked
@@ -7646,6 +7663,114 @@ ${ayat.teksArab}
       });
     }
 
+    /* === HAPTIK & SUARA KLIK TOMBOL === */
+    const HAPTIC_KEY = 'sajadah_haptic_enabled';
+    const CLICK_SOUND_KEY = 'sajadah_click_sound_enabled';
+    let isHapticEnabled = localStorage.getItem(HAPTIC_KEY) !== '0';
+    let isClickSoundEnabled = localStorage.getItem(CLICK_SOUND_KEY) !== '0';
+    let clickAudioCtx = null;
+
+    const toggleHapticBtn = document.getElementById('toggle-haptic-btn');
+    const toggleClickSoundBtn = document.getElementById('toggle-click-sound-btn');
+
+    function getClickAudioCtx() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!clickAudioCtx) {
+        try {
+          clickAudioCtx = new AudioCtx();
+        } catch {
+          return null;
+        }
+      }
+      if (clickAudioCtx.state === 'suspended') {
+        clickAudioCtx.resume().catch(() => {});
+      }
+      return clickAudioCtx;
+    }
+
+    function playSoftClickSound(isSoft = false) {
+      if (!isClickSoundEnabled) return;
+      const ctx = getClickAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const startFreq = isSoft ? 980 : 1180;
+        const endFreq = isSoft ? 360 : 440;
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.026);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(isSoft ? 0.045 : 0.065, now + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.034);
+      } catch {}
+    }
+
+    function triggerHaptic(durationMs = 10) {
+      if (!isHapticEnabled) return;
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(durationMs);
+        }
+      } catch {}
+    }
+
+    function triggerButtonFeedback(el) {
+      const isStrong = Boolean(el?.matches?.('.nav-btn, .sidebar-nav-btn, .qa-btn, .donate-btn, #btn-theme, #btn-settings, .install-btn-primary'));
+      triggerHaptic(isStrong ? 14 : 9);
+      playSoftClickSound(!isStrong);
+    }
+
+    function syncFeedbackUI() {
+      if (toggleHapticBtn) {
+        toggleHapticBtn.textContent = isHapticEnabled ? 'Aktif' : 'Mati';
+        toggleHapticBtn.setAttribute('aria-pressed', String(isHapticEnabled));
+        toggleHapticBtn.style.background = isHapticEnabled ? 'var(--sage)' : 'var(--surface-soft)';
+        toggleHapticBtn.style.color = isHapticEnabled ? '#FFFFFF' : 'var(--text-primary)';
+      }
+      if (toggleClickSoundBtn) {
+        toggleClickSoundBtn.textContent = isClickSoundEnabled ? 'Aktif' : 'Mati';
+        toggleClickSoundBtn.setAttribute('aria-pressed', String(isClickSoundEnabled));
+        toggleClickSoundBtn.style.background = isClickSoundEnabled ? 'var(--sage)' : 'var(--surface-soft)';
+        toggleClickSoundBtn.style.color = isClickSoundEnabled ? '#FFFFFF' : 'var(--text-primary)';
+      }
+    }
+
+    syncFeedbackUI();
+
+    toggleHapticBtn?.addEventListener('click', () => {
+      isHapticEnabled = !isHapticEnabled;
+      localStorage.setItem(HAPTIC_KEY, isHapticEnabled ? '1' : '0');
+      syncFeedbackUI();
+      if (isHapticEnabled) triggerHaptic(16);
+      showToast(isHapticEnabled ? 'Getaran haptik diaktifkan' : 'Getaran haptik dimatikan', 1500);
+    });
+
+    toggleClickSoundBtn?.addEventListener('click', () => {
+      isClickSoundEnabled = !isClickSoundEnabled;
+      localStorage.setItem(CLICK_SOUND_KEY, isClickSoundEnabled ? '1' : '0');
+      syncFeedbackUI();
+      if (isClickSoundEnabled) playSoftClickSound(false);
+      showToast(isClickSoundEnabled ? 'Suara klik diaktifkan' : 'Suara klik dimatikan', 1500);
+    });
+
+    const FEEDBACK_SELECTOR = 'button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="switch"], .qa-btn, .donate-btn, .nav-btn, .sidebar-nav-btn, .surah-nav-btn, .surah-item, .chip-btn, .tool-icon-btn, .speed-step-btn, .speed-bar, .hero-arrow-btn, .hero-dot, .doa-qchip, .paging-btn, .orientation-btn, .icon-btn';
+    document.addEventListener('click', (e) => {
+      if (!isHapticEnabled && !isClickSoundEnabled) return;
+      const target = e.target?.closest?.(FEEDBACK_SELECTOR);
+      if (!target) return;
+      if (target === toggleHapticBtn || target === toggleClickSoundBtn) return;
+      triggerButtonFeedback(target);
+    }, { capture: true, passive: true });
+
     function syncSettingsUI() {
       if (toggleQuoteAutoBtn) {
         toggleQuoteAutoBtn.textContent = isQuoteAutoEnabled ? 'Aktif' : 'Mati';
@@ -7662,6 +7787,7 @@ ${ayat.teksArab}
         settingsScrollLevelEl.textContent = `Level ${scrollSpeedLevel}/5`;
       }
       syncOrientationUI();
+      syncFeedbackUI();
       if (toggleHeroImagesBtn && window.heroSliderControl) {
         const visible = window.heroSliderControl.getImagesVisible();
         toggleHeroImagesBtn.textContent = visible ? 'Tampil' : 'Tersembunyi';
