@@ -4948,7 +4948,7 @@
           <span>Suara Klik</span>
           <div class="muted small" style="margin-top:2px;">Efek klik lembut saat menekan tombol</div>
         </div>
-        <button id="toggle-click-sound-btn" class="chip-btn" type="button" aria-pressed="true">Aktif</button>
+        <button id="toggle-click-sound-btn" class="chip-btn" type="button" aria-pressed="false">Non Aktif</button>
       </div>
       <div class="settings-section-label">Tampilan &amp; Orientasi</div>
       <div class="settings-row">
