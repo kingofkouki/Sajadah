@@ -1,9 +1,12 @@
-const CACHE_NAME = "sajadah-paper-art-v8";
+const CACHE_NAME = "sajadah-paper-art-v13";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./mosque-1.jpg",
+  "./mosque-2.jpg",
+  "./mosque-3.jpg"
 ];
 
 self.addEventListener("install", (event) => {

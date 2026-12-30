@@ -312,32 +312,210 @@
       display: flex;
     }
 
-    /* Hero Beranda (Profesional) */
+    /* Hero Beranda (Profesional + Slider Masjid Paralaks 3D) */
     .hero-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #4E6652 0%, #3E5341 100%);
+      background: linear-gradient(135deg, #2D3E31 0%, #3E5341 100%);
       color: #FFFFFF;
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+      perspective: 1100px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
     }
 
-    .hero-card::after {
-      content: '';
+    .hero-card.is-dragging {
+      cursor: grabbing;
+    }
+
+    .hero-bg-viewport {
       position: absolute;
-      right: -36px;
-      top: -42px;
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(246, 230, 201, 0.22) 0%, rgba(246, 230, 201, 0) 70%);
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      perspective: 1100px;
+    }
+
+    .hero-bg-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .hero-card.is-dragging .hero-bg-track,
+    .hero-card.is-dragging .hero-bg-img,
+    .hero-card.is-dragging .hero-content,
+    .hero-card.is-dragging .hero-clock-box {
+      transition: none !important;
+    }
+
+    .hero-bg-slide {
+      position: relative;
+      min-width: 100%;
+      height: 100%;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      top: -6%;
+      left: -8%;
+      width: 116%;
+      height: 112%;
+      object-fit: cover;
+      object-position: right center;
+      will-change: transform;
       pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+      transform: translate3d(0, 0, 0) scale(1.03);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: background 1.2s ease;
+      background:
+        linear-gradient(96deg, rgba(22, 33, 25, 0.88) 0%, rgba(30, 44, 33, 0.66) 46%, rgba(30, 44, 33, 0.2) 82%, rgba(22, 33, 25, 0.38) 100%),
+        linear-gradient(180deg, rgba(22, 33, 25, 0.16) 0%, rgba(22, 33, 25, 0.05) 55%, rgba(18, 28, 20, 0.56) 100%);
+    }
+
+    /* Hidden Gambar Masjid */
+    .hero-card.is-bg-hidden {
+      cursor: default;
+      min-height: 0;
+    }
+
+    .hero-card.is-bg-hidden .hero-bg-viewport,
+    .hero-card.is-bg-hidden .hero-slide-nav {
+      display: none;
+    }
+
+    .hero-card.is-bg-hidden .hero-scrim {
+      opacity: 0.28;
+    }
+
+    /* Suasana Warna Kartu Sajadah Mengikuti Jam Waktu Sholat */
+    .hero-card {
+      transition: background 1.2s ease;
+    }
+
+    .hero-card[data-mood="subuh"] {
+      background: linear-gradient(135deg, #1E3244 0%, #3A5260 60%, #7C6A5B 100%);
+    }
+    .hero-card[data-mood="subuh"] .hero-bg-img {
+      filter: brightness(0.9) saturate(0.9) hue-rotate(12deg);
+    }
+    .hero-card[data-mood="subuh"] .hero-scrim {
+      background:
+        linear-gradient(96deg, rgba(20, 34, 48, 0.88) 0%, rgba(34, 52, 66, 0.62) 48%, rgba(136, 108, 92, 0.24) 86%, rgba(24, 38, 52, 0.38) 100%),
+        linear-gradient(180deg, rgba(20, 34, 48, 0.18) 0%, rgba(20, 34, 48, 0.06) 55%, rgba(16, 26, 36, 0.58) 100%);
+    }
+
+    .hero-card[data-mood="pagi"] {
+      background: linear-gradient(135deg, #3D5A47 0%, #648269 65%, #9B8D6A 100%);
+    }
+    .hero-card[data-mood="pagi"] .hero-bg-img {
+      filter: brightness(1.06) saturate(1.05) sepia(0.06);
+    }
+    .hero-card[data-mood="pagi"] .hero-scrim {
+      background:
+        linear-gradient(96deg, rgba(30, 48, 36, 0.82) 0%, rgba(44, 68, 52, 0.56) 46%, rgba(212, 185, 128, 0.16) 86%, rgba(30, 48, 36, 0.3) 100%),
+        linear-gradient(180deg, rgba(28, 44, 32, 0.12) 0%, rgba(28, 44, 32, 0.02) 55%, rgba(20, 32, 24, 0.5) 100%);
+    }
+
+    .hero-card[data-mood="siang"] {
+      background: linear-gradient(135deg, #365242 0%, #4E6E56 60%, #6C8B71 100%);
+    }
+    .hero-card[data-mood="siang"] .hero-bg-img {
+      filter: brightness(1.02) saturate(0.96) contrast(1.04);
+    }
+    .hero-card[data-mood="siang"] .hero-scrim {
+      background:
+        linear-gradient(96deg, rgba(24, 42, 32, 0.84) 0%, rgba(38, 60, 46, 0.58) 48%, rgba(62, 92, 70, 0.16) 86%, rgba(24, 40, 30, 0.32) 100%),
+        linear-gradient(180deg, rgba(20, 36, 26, 0.12) 0%, rgba(20, 36, 26, 0.03) 55%, rgba(16, 28, 20, 0.52) 100%);
+    }
+
+    .hero-card[data-mood="sore"] {
+      background: linear-gradient(135deg, #3F4733 0%, #7E6642 60%, #B8874F 100%);
+    }
+    .hero-card[data-mood="sore"] .hero-bg-img {
+      filter: sepia(0.22) saturate(1.16) brightness(0.96);
+    }
+    .hero-card[data-mood="sore"] .hero-scrim {
+      background:
+        linear-gradient(96deg, rgba(44, 36, 24, 0.86) 0%, rgba(74, 58, 34, 0.6) 46%, rgba(188, 134, 70, 0.22) 86%, rgba(44, 34, 22, 0.36) 100%),
+        linear-gradient(180deg, rgba(44, 34, 22, 0.14) 0%, rgba(44, 34, 22, 0.04) 55%, rgba(28, 22, 16, 0.58) 100%);
+    }
+
+    .hero-card[data-mood="maghrib"] {
+      background: linear-gradient(135deg, #2D2638 0%, #6D4438 60%, #B06C43 100%);
+    }
+    .hero-card[data-mood="maghrib"] .hero-bg-img {
+      filter: sepia(0.26) hue-rotate(-14deg) saturate(1.2) brightness(0.84);
+    }
+    .hero-card[data-mood="maghrib"] .hero-scrim {
+      background:
+        linear-gradient(96deg, rgba(32, 22, 34, 0.88) 0%, rgba(74, 38, 36, 0.64) 48%, rgba(176, 98, 56, 0.26) 86%, rgba(32, 20, 28, 0.42) 100%),
+        linear-gradient(180deg, rgba(28, 18, 28, 0.18) 0%, rgba(28, 18, 28, 0.06) 55%, rgba(20, 14, 22, 0.62) 100%);
+    }
+
+    .hero-card[data-mood="malam"] {
+      background: linear-gradient(135deg, #131D24 0%, #1F3230 58%, #2E4239 100%);
+    }
+    .hero-card[data-mood="malam"] .hero-bg-img {
+      filter: brightness(0.76) saturate(0.88) contrast(1.08) hue-rotate(8deg);
+    }
+    .hero-card[data-mood="malam"] .hero-scrim {
+      background:
+        linear-gradient(96deg, rgba(12, 20, 24, 0.9) 0%, rgba(18, 30, 32, 0.68) 48%, rgba(24, 42, 40, 0.28) 86%, rgba(12, 20, 24, 0.46) 100%),
+        linear-gradient(180deg, rgba(10, 16, 20, 0.22) 0%, rgba(10, 16, 20, 0.1) 55%, rgba(8, 14, 18, 0.66) 100%);
+    }
+
+    .hero-mood-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(24, 36, 27, 0.48);
+      border: 1px solid rgba(246, 230, 201, 0.26);
+      color: #F6E6C9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      will-change: transform;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
     }
 
     .hero-top {
-      position: relative;
-      z-index: 1;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -347,14 +525,15 @@
     .hero-main {
       min-width: 0;
       flex: 1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
     }
 
     .hero-greeting {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(24, 36, 27, 0.48);
+      border: 1px solid rgba(246, 230, 201, 0.34);
       color: #F6E6C9;
       padding: 3px 10px;
       border-radius: 999px;
@@ -362,10 +541,12 @@
       font-weight: 700;
       letter-spacing: 0.02em;
       margin-bottom: 8px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .hero-card h2 {
-      font-size: 1.38rem;
+      font-size: 1.42rem;
       letter-spacing: 0.02em;
       margin-bottom: 4px;
     }
@@ -373,19 +554,23 @@
     .hero-card p {
       font-size: 0.82rem;
       line-height: 1.5;
-      opacity: 0.92;
-      max-width: 440px;
+      opacity: 0.96;
+      max-width: 390px;
     }
 
     .hero-clock-box {
       text-align: center;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(22, 33, 25, 0.48);
+      border: 1px solid rgba(246, 230, 201, 0.28);
       border-radius: 14px;
       padding: 10px 14px;
       min-width: 92px;
       flex-shrink: 0;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      will-change: transform;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .hero-clock-time {
@@ -402,18 +587,103 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 3px;
     }
 
     .hero-clock-city {
       font-size: 0.64rem;
-      opacity: 0.78;
+      opacity: 0.84;
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 96px;
+    }
+
+    .hero-slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-slide-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .hero-slide-caption {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: #F6E6C9;
+      opacity: 0.92;
+      background: rgba(20, 30, 22, 0.42);
+      border: 1px solid rgba(246, 230, 201, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      white-space: nowrap;
+    }
+
+    .hero-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.42);
+      cursor: pointer;
+      transition: width 0.28s ease, background 0.28s ease;
+    }
+
+    .hero-dot.active {
+      width: 18px;
+      background: #F6E6C9;
+    }
+
+    .hero-arrow-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 30, 22, 0.4);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .hero-arrow-btn:hover {
+      background: rgba(212, 175, 106, 0.45);
+      border-color: #F6E6C9;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-track,
+      .hero-bg-img,
+      .hero-content,
+      .hero-clock-box {
+        transition: none !important;
+      }
     }
 
     /* Quick Actions */
@@ -675,17 +945,13 @@
 
     /* Tanggal Hero & Kartu Pelengkap Beranda */
     .hero-date {
-      position: relative;
-      z-index: 1;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
       font-size: 0.74rem;
-      opacity: 0.94;
+      opacity: 0.95;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
     }
 
     .daily-quote-card {
@@ -2783,6 +3049,32 @@
       color: var(--text-primary);
     }
 
+    .settings-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .settings-section-label {
+      color: var(--gold);
+    }
+
+    .settings-select {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .settings-btn-danger {
       width: 100%;
       padding: 10px 12px;
@@ -3199,23 +3491,54 @@
 
         <!-- TAB: BERANDA (DASHBOARD PROFESIONAL) -->
         <section class="tab-panel active" id="tab-beranda">
-          <div class="hero-card">
-            <div class="hero-top">
-              <div class="hero-main">
-                <span class="hero-greeting" id="hero-greeting">Assalamu'alaikum</span>
-                <h2>Sajadah</h2>
-                <p>Kuatkan niat, jaga istiqamah, jadikan hari ini lebih dekat kepada-Nya.</p>
-              </div>
-              <div class="hero-clock-box" aria-live="polite">
-                <div class="hero-clock-time" id="hero-clock-time">--:--</div>
-                <div class="hero-clock-tz" id="hero-clock-tz">WITA</div>
-                <div class="hero-clock-city" id="hero-clock-city">Banjarbaru</div>
+          <div class="hero-card" id="hero-parallax-card" aria-label="Kartu Sajadah dengan slider gambar masjid">
+            <div class="hero-bg-viewport" aria-hidden="true">
+              <div class="hero-bg-track" id="hero-bg-track">
+                <div class="hero-bg-slide" data-label="Masjid Al-Haram">
+                  <img class="hero-bg-img" src="./mosque-1.jpg" alt="" draggable="false" />
+                </div>
+                <div class="hero-bg-slide" data-label="Masjid Nabawi">
+                  <img class="hero-bg-img" src="./mosque-2.jpg" alt="" draggable="false" />
+                </div>
+                <div class="hero-bg-slide" data-label="Masjid Nusantara">
+                  <img class="hero-bg-img" src="./mosque-3.jpg" alt="" draggable="false" />
+                </div>
               </div>
             </div>
-            <div class="hero-date">
-              <span id="hero-date-masehi">Memuat tanggal...</span>
-              <span>•</span>
-              <span id="hero-date-hijri">--</span>
+            <div class="hero-scrim" aria-hidden="true"></div>
+            <div class="hero-content" id="hero-content-layer">
+              <div class="hero-top">
+                <div class="hero-main">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                    <span class="hero-greeting" id="hero-greeting" style="margin-bottom:0;">Assalamu'alaikum</span>
+                    <span class="hero-mood-pill" id="hero-mood-pill" title="Suasana warna mengikuti waktu sholat">Pagi</span>
+                  </div>
+                  <h2>Sajadah</h2>
+                  <p>Kuatkan niat, jaga istiqamah—jadikan hari ini lebih dekat kepada-Nya.</p>
+                </div>
+                <div class="hero-clock-box" id="hero-clock-layer" aria-live="polite">
+                  <div class="hero-clock-time" id="hero-clock-time">--:--</div>
+                  <div class="hero-clock-tz" id="hero-clock-tz">WITA</div>
+                  <div class="hero-clock-city" id="hero-clock-city">Banjarbaru</div>
+                </div>
+              </div>
+              <div class="hero-slider-controls">
+                <div class="hero-date">
+                  <span id="hero-date-masehi">Memuat tanggal...</span>
+                  <span>•</span>
+                  <span id="hero-date-hijri">--</span>
+                </div>
+                <div class="hero-slide-nav">
+                  <span class="hero-slide-caption" id="hero-slide-caption">Masjid Al-Haram</span>
+                  <button type="button" class="hero-arrow-btn" id="btn-hero-prev" aria-label="Gambar masjid sebelumnya">‹</button>
+                  <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Pilih gambar masjid">
+                    <button type="button" class="hero-dot active" data-slide="0" aria-label="Masjid Al-Haram"></button>
+                    <button type="button" class="hero-dot" data-slide="1" aria-label="Masjid Nabawi"></button>
+                    <button type="button" class="hero-dot" data-slide="2" aria-label="Masjid Nusantara"></button>
+                  </div>
+                  <button type="button" class="hero-arrow-btn" id="btn-hero-next" aria-label="Gambar masjid berikutnya">›</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -3529,6 +3852,7 @@
                   <option value="Jambi|Jambi|WIB|Asia/Jakarta">Jambi (WIB)</option>
                   <option value="Palembang|Sumatera Selatan|WIB|Asia/Jakarta">Palembang (WIB)</option>
                   <option value="Prabumulih|Sumatera Selatan|WIB|Asia/Jakarta">Prabumulih (WIB)</option>
+                  <option value="Lahat|Sumatera Selatan|WIB|Asia/Jakarta">Lahat (WIB)</option>
                   <option value="Bandar Lampung|Lampung|WIB|Asia/Jakarta">Bandar Lampung (WIB)</option>
                   <option value="Metro|Lampung|WIB|Asia/Jakarta">Metro (WIB)</option>
                   <option value="Bengkulu|Bengkulu|WIB|Asia/Jakarta">Bengkulu (WIB)</option>
@@ -3930,7 +4254,7 @@
           </div>
           <div class="card">
             <h2>Tentang Sajadah</h2>
-            <p class="muted">Aplikasi pendamping ibadah harian Muslim yang ringan, tenang, dan bebas gangguan.</p>
+            <p class="muted">Aplikasi pendamping ibadah harian Muslim dan persiapan menyambut bulan suci Ramadhan yang ringan, tenang, dan bebas gangguan.</p>
           </div>
           <div class="card">
             <h3>Tujuan Dibuat</h3>
@@ -4001,6 +4325,29 @@
           <button id="btn-arab-minus" class="chip-btn" type="button">A−</button>
           <button id="btn-arab-plus" class="chip-btn" type="button">A+</button>
         </div>
+      </div>
+      <div class="settings-section-label">Kartu Sajadah &amp; Slider Masjid</div>
+      <div class="settings-row">
+        <span>Gambar Masjid</span>
+        <button id="toggle-hero-images" class="chip-btn" type="button">Tampil</button>
+      </div>
+      <div class="settings-row">
+        <span>Timer per Slide</span>
+        <select id="select-hero-interval" class="settings-select" aria-label="Timer per slide gambar masjid">
+          <option value="0">Mati</option>
+          <option value="3000">3 detik</option>
+          <option value="5000">5 detik</option>
+          <option value="6500" selected>6,5 detik</option>
+          <option value="10000">10 detik</option>
+          <option value="15000">15 detik</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div>
+          <span>Suasana Waktu Sholat</span>
+          <div class="muted small" id="settings-mood-status" style="margin-top:2px;">Aktif: Otomatis</div>
+        </div>
+        <button id="toggle-hero-mood" class="chip-btn" type="button">Otomatis</button>
       </div>
       <button id="btn-reset-data" class="settings-btn-danger" type="button">Reset Data Lokal</button>
     </div>
@@ -4143,6 +4490,316 @@
     }
     updateAnalogClock();
     setInterval(updateAnalogClock, 1000);
+
+    /* === SLIDER MASJID PARALAKS 3D (HERO BERANDA) === */
+    (function initHeroParallaxSlider() {
+      const card = document.getElementById('hero-parallax-card');
+      const track = document.getElementById('hero-bg-track');
+      const contentLayer = document.getElementById('hero-content-layer');
+      const clockLayer = document.getElementById('hero-clock-layer');
+      const captionEl = document.getElementById('hero-slide-caption');
+      const dots = [...document.querySelectorAll('#hero-dots .hero-dot')];
+      const slides = [...document.querySelectorAll('#hero-bg-track .hero-bg-slide')];
+      const imgs = slides.map((s) => s.querySelector('.hero-bg-img'));
+      if (!card || !track || slides.length === 0) return;
+
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      let isHeroImagesVisible = localStorage.getItem('sajadah_hero_images') !== '0';
+      let heroSlideIntervalMs = Number(localStorage.getItem('sajadah_hero_interval'));
+      if (!Number.isFinite(heroSlideIntervalMs) || ![0, 3000, 5000, 6500, 10000, 15000].includes(heroSlideIntervalMs)) {
+        heroSlideIntervalMs = 6500;
+      }
+      let isHeroMoodAuto = localStorage.getItem('sajadah_hero_mood_auto') !== '0';
+
+      let currentIdx = 0;
+      let isDragging = false;
+      let isHovering = false;
+      let startX = 0;
+      let startY = 0;
+      let dragDeltaX = 0;
+      let dragAxisLocked = null;
+      let dragStartTime = 0;
+      let autoTimer = null;
+
+      function applyHeroVisibilityUI() {
+        card.classList.toggle('is-bg-hidden', !isHeroImagesVisible);
+      }
+
+      function computePrayerMood() {
+        const saved = localStorage.getItem('sajadah_prayer_city') || 'Banjarbaru|Kalimantan Selatan|WITA|Asia/Makassar';
+        const [, , , tzName] = saved.split('|');
+        const now = new Date(new Date().toLocaleString('en-US', { timeZone: tzName || 'Asia/Makassar' }));
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+
+        const toMin = (key, fallback) => {
+          const timings = window.sajadahPrayerTimings || null;
+          const val = timings ? timings[key] : null;
+          if (!val) return fallback;
+          const [hh, mm] = String(val).slice(0, 5).split(':').map(Number);
+          return Number.isFinite(hh) && Number.isFinite(mm) ? hh * 60 + mm : fallback;
+        };
+
+        const imsak = toMin('Imsak', 4 * 60 + 20);
+        const fajr = toMin('Fajr', 4 * 60 + 30);
+        const dhuhr = toMin('Dhuhr', 12 * 60);
+        const asr = toMin('Asr', 15 * 60 + 15);
+        const maghrib = toMin('Maghrib', 18 * 60 + 10);
+        const isha = toMin('Isha', 19 * 60 + 20);
+
+        if (nowMin >= imsak && nowMin < fajr + 90) return { key: 'subuh', label: 'Subuh • Fajar' };
+        if (nowMin >= fajr + 90 && nowMin < dhuhr) return { key: 'pagi', label: 'Pagi Cerah' };
+        if (nowMin >= dhuhr && nowMin < asr) return { key: 'siang', label: 'Siang Tenang' };
+        if (nowMin >= asr && nowMin < maghrib - 20) return { key: 'sore', label: 'Sore Hangat' };
+        if (nowMin >= maghrib - 20 && nowMin < isha) return { key: 'maghrib', label: 'Senja • Maghrib' };
+        return { key: 'malam', label: 'Malam Hening' };
+      }
+
+      function applyPrayerAtmosphere() {
+        const moodPill = document.getElementById('hero-mood-pill');
+        const statusEl = document.getElementById('settings-mood-status');
+        if (!isHeroMoodAuto) {
+          card.removeAttribute('data-mood');
+          if (moodPill) moodPill.textContent = 'Standar';
+          if (statusEl) statusEl.textContent = 'Warna standar aplikasi';
+          return;
+        }
+        const mood = computePrayerMood();
+        card.setAttribute('data-mood', mood.key);
+        if (moodPill) moodPill.textContent = mood.label;
+        if (statusEl) statusEl.textContent = `Aktif: ${mood.label}`;
+      }
+
+      function applySlideTransforms(deltaPx = 0) {
+        const width = card.clientWidth || 1;
+        const basePct = -currentIdx * 100;
+        const dragPct = (deltaPx / width) * 100;
+        track.style.transform = `translate3d(${basePct + dragPct}%, 0, 0)`;
+
+        const progress = Math.max(-1, Math.min(1, deltaPx / width));
+
+        imgs.forEach((img, idx) => {
+          if (!img) return;
+          if (reduceMotion) {
+            img.style.transform = 'translate3d(0, 0, 0)';
+            return;
+          }
+          const relative = idx - currentIdx - progress;
+          const parallaxX = relative * 22;
+          const rotY = Math.max(-12, Math.min(12, relative * 9));
+          const scale = idx === currentIdx ? (1.05 - Math.min(0.05, Math.abs(progress) * 0.05)) : 1.07;
+          img.style.transform = `translate3d(${parallaxX}%, 0, -24px) rotateY(${rotY}deg) scale(${scale})`;
+        });
+
+        if (!reduceMotion && contentLayer) {
+          const tiltY = progress * -5.5;
+          const shiftX = progress * 14;
+          contentLayer.style.transform = `translate3d(${shiftX}px, 0, 26px) rotateY(${tiltY}deg)`;
+        }
+        if (!reduceMotion && clockLayer) {
+          const clockShiftX = progress * 22;
+          const clockTiltY = progress * -7;
+          clockLayer.style.transform = `translate3d(${clockShiftX}px, 0, 38px) rotateY(${clockTiltY}deg)`;
+        }
+      }
+
+      function updateMeta() {
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+        const label = slides[currentIdx]?.dataset.label || '';
+        if (captionEl && label) captionEl.textContent = label;
+      }
+
+      function goToSlide(idx) {
+        currentIdx = (idx + slides.length) % slides.length;
+        updateMeta();
+        applySlideTransforms(0);
+      }
+
+      function resetAutoSlide() {
+        clearInterval(autoTimer);
+        if (reduceMotion || !isHeroImagesVisible || heroSlideIntervalMs <= 0) return;
+        autoTimer = setInterval(() => {
+          const beranda = document.getElementById('tab-beranda');
+          if (!isDragging && !isHovering && isHeroImagesVisible && beranda?.classList.contains('active')) {
+            goToSlide(currentIdx + 1);
+          }
+        }, heroSlideIntervalMs);
+      }
+
+      function resetHoverTilt() {
+        if (isDragging) return;
+        applySlideTransforms(0);
+      }
+
+      const isControlTarget = (target) => Boolean(target?.closest?.('.hero-arrow-btn, .hero-dot'));
+
+      function onDragStart(x, y, target) {
+        if (!isHeroImagesVisible || isControlTarget(target)) return false;
+        isDragging = true;
+        startX = x;
+        startY = y;
+        dragDeltaX = 0;
+        dragAxisLocked = null;
+        dragStartTime = Date.now();
+        card.classList.add('is-dragging');
+        clearInterval(autoTimer);
+        return true;
+      }
+
+      function onDragMove(x, y, cancelEvent) {
+        if (!isDragging) return;
+        const dx = x - startX;
+        const dy = y - startY;
+        if (!dragAxisLocked) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          dragAxisLocked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        }
+        if (dragAxisLocked === 'y') {
+          isDragging = false;
+          card.classList.remove('is-dragging');
+          applySlideTransforms(0);
+          resetAutoSlide();
+          return;
+        }
+        if (cancelEvent) cancelEvent();
+        const atStartEdge = currentIdx === 0 && dx > 0;
+        const atEndEdge = currentIdx === slides.length - 1 && dx < 0;
+        dragDeltaX = (atStartEdge || atEndEdge) ? dx * 0.3 : dx;
+        applySlideTransforms(dragDeltaX);
+      }
+
+      function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        card.classList.remove('is-dragging');
+        const width = card.clientWidth || 320;
+        const elapsed = Math.max(1, Date.now() - dragStartTime);
+        const velocity = Math.abs(dragDeltaX) / elapsed;
+        const threshold = Math.max(40, width * 0.16);
+        if (dragAxisLocked === 'x' && (Math.abs(dragDeltaX) > threshold || velocity > 0.45)) {
+          if (dragDeltaX < 0 && currentIdx < slides.length - 1) currentIdx++;
+          else if (dragDeltaX > 0 && currentIdx > 0) currentIdx--;
+          else if (dragDeltaX < 0 && currentIdx === slides.length - 1 && Math.abs(dragDeltaX) > 25) currentIdx = 0;
+          else if (dragDeltaX > 0 && currentIdx === 0 && Math.abs(dragDeltaX) > 25) currentIdx = slides.length - 1;
+        }
+        dragDeltaX = 0;
+        dragAxisLocked = null;
+        updateMeta();
+        applySlideTransforms(0);
+        resetAutoSlide();
+      }
+
+      // Touch events (mobile)
+      card.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        onDragStart(t.clientX, t.clientY, e.target);
+      }, { passive: true });
+      card.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        onDragMove(t.clientX, t.clientY, () => {
+          if (e.cancelable) e.preventDefault();
+        });
+      }, { passive: false });
+      card.addEventListener('touchend', onDragEnd, { passive: true });
+      card.addEventListener('touchcancel', onDragEnd, { passive: true });
+
+      // Mouse drag & 3D hover tilt (desktop)
+      card.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        if (onDragStart(e.clientX, e.clientY, e.target)) {
+          card.setPointerCapture?.(e.pointerId);
+        }
+      });
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        if (isDragging) {
+          onDragMove(e.clientX, e.clientY, null);
+          return;
+        }
+        if (reduceMotion || !isHeroImagesVisible) return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        const img = imgs[currentIdx];
+        if (img) {
+          img.style.transform = `translate3d(${(-nx * 2.2).toFixed(2)}%, ${(-ny * 1.8).toFixed(2)}%, -20px) scale(1.06)`;
+        }
+        if (contentLayer) {
+          contentLayer.style.transform = `translate3d(${(nx * 5).toFixed(2)}px, ${(ny * 3).toFixed(2)}px, 24px) rotateY(${(nx * 2.6).toFixed(2)}deg) rotateX(${(-ny * 2.2).toFixed(2)}deg)`;
+        }
+        if (clockLayer) {
+          clockLayer.style.transform = `translate3d(${(nx * 9).toFixed(2)}px, ${(ny * 5).toFixed(2)}px, 38px) rotateY(${(nx * 3.2).toFixed(2)}deg)`;
+        }
+      });
+      card.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'mouse') onDragEnd();
+      });
+      card.addEventListener('pointercancel', (e) => {
+        if (e.pointerType === 'mouse') onDragEnd();
+      });
+      card.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') isHovering = true;
+      });
+      card.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        isHovering = false;
+        if (!isDragging) resetHoverTilt();
+      });
+
+      document.getElementById('btn-hero-prev')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSlide(currentIdx - 1);
+        resetAutoSlide();
+      });
+      document.getElementById('btn-hero-next')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSlide(currentIdx + 1);
+        resetAutoSlide();
+      });
+      dots.forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(Number(dot.dataset.slide));
+          resetAutoSlide();
+        });
+      });
+
+      applyHeroVisibilityUI();
+      applyPrayerAtmosphere();
+      goToSlide(0);
+      resetAutoSlide();
+      setInterval(applyPrayerAtmosphere, 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) applyPrayerAtmosphere();
+      });
+
+      window.heroSliderControl = {
+        getImagesVisible: () => isHeroImagesVisible,
+        setImagesVisible: (visible) => {
+          isHeroImagesVisible = Boolean(visible);
+          localStorage.setItem('sajadah_hero_images', isHeroImagesVisible ? '1' : '0');
+          applyHeroVisibilityUI();
+          applySlideTransforms(0);
+          resetAutoSlide();
+        },
+        getIntervalMs: () => heroSlideIntervalMs,
+        setIntervalMs: (ms) => {
+          const val = Number(ms);
+          heroSlideIntervalMs = [0, 3000, 5000, 6500, 10000, 15000].includes(val) ? val : 6500;
+          localStorage.setItem('sajadah_hero_interval', String(heroSlideIntervalMs));
+          resetAutoSlide();
+        },
+        getMoodAuto: () => isHeroMoodAuto,
+        setMoodAuto: (enabled) => {
+          isHeroMoodAuto = Boolean(enabled);
+          localStorage.setItem('sajadah_hero_mood_auto', isHeroMoodAuto ? '1' : '0');
+          applyPrayerAtmosphere();
+        },
+        refreshAtmosphere: applyPrayerAtmosphere
+      };
+    })();
 
     /* === SLIDER INSPIRASI HARIAN === */
     const DAILY_QUOTES = [
@@ -4434,6 +5091,7 @@
 
     function renderPrayerUI(data) {
       prayerTimings = data.timings;
+      window.sajadahPrayerTimings = data.timings;
       const { city, province, tzLabel } = getSelectedCityInfo();
       const locEl = document.getElementById('prayer-location');
       if (locEl) locEl.textContent = `${city}, ${province} (${tzLabel})`;
@@ -4461,6 +5119,7 @@
       updateNextPrayer();
       updateRamadhanTimes();
       updateHomePrayerGrid();
+      window.heroSliderControl?.refreshAtmosphere?.();
     }
 
     let lastHomePrayerSig = '';
@@ -4514,8 +5173,12 @@
       updateHomePrayerGrid(next.key);
     }
 
+    const CITY_COORDS = {
+      Lahat: { lat: -3.7851, lon: 103.5428 }
+    };
+
     async function fetchPrayerTimes() {
-      const { city, province, tzLabel } = getSelectedCityInfo();
+      const { city, province, tzLabel, tzName } = getSelectedCityInfo();
       const locEl = document.getElementById('prayer-location');
       if (locEl) locEl.textContent = `${city}, ${province} (${tzLabel})`;
       const nextNameEl = document.getElementById('next-prayer-name');
@@ -4530,7 +5193,11 @@
       }
       try {
         if (nextNameEl) nextNameEl.textContent = `Memuat ${city}...`;
-        const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Indonesia&method=20`);
+        const coord = CITY_COORDS[city];
+        const apiUrl = coord
+          ? `https://api.aladhan.com/v1/timings?latitude=${coord.lat}&longitude=${coord.lon}&method=20&timezonestring=${encodeURIComponent(tzName)}`
+          : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Indonesia&method=20`;
+        const res = await fetch(apiUrl);
         const json = await res.json();
         if (json?.data) {
           localStorage.setItem(cacheKey, JSON.stringify(json.data));
@@ -4783,11 +5450,39 @@ ${ayat.teksArab}
       return Boolean(tabQuran?.classList.contains('active') && detailView && !detailView.classList.contains('hidden'));
     }
 
+    let isAutoScrollPausedByTouch = false;
+    let autoScrollResumeTimer = null;
+    let isQuranMouseDown = false;
+
+    function pauseAutoScrollForTouch() {
+      if (!autoScrollTimer) return;
+      if (autoScrollResumeTimer) {
+        clearTimeout(autoScrollResumeTimer);
+        autoScrollResumeTimer = null;
+      }
+      isAutoScrollPausedByTouch = true;
+    }
+
+    function scheduleAutoScrollResume(delayMs = 250) {
+      if (!autoScrollTimer || !isAutoScrollPausedByTouch) return;
+      if (autoScrollResumeTimer) clearTimeout(autoScrollResumeTimer);
+      autoScrollResumeTimer = setTimeout(() => {
+        autoScrollResumeTimer = null;
+        isAutoScrollPausedByTouch = false;
+      }, delayMs);
+    }
+
     function stopAutoScroll() {
       if (autoScrollTimer) {
         clearInterval(autoScrollTimer);
         autoScrollTimer = null;
       }
+      if (autoScrollResumeTimer) {
+        clearTimeout(autoScrollResumeTimer);
+        autoScrollResumeTimer = null;
+      }
+      isAutoScrollPausedByTouch = false;
+      isQuranMouseDown = false;
       scrollAccumulator = 0;
       document.getElementById('btn-autoscroll')?.classList.remove('active');
       const icon = document.getElementById('autoscroll-icon');
@@ -4863,8 +5558,9 @@ ${ayat.teksArab}
       const icon = document.getElementById('autoscroll-icon');
       if (icon) icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
       scrollAccumulator = 0;
+      isAutoScrollPausedByTouch = false;
       autoScrollTimer = setInterval(() => {
-        if (!isQuranDetailActive()) return;
+        if (!isQuranDetailActive() || isAutoScrollPausedByTouch) return;
         if (main.scrollTop + main.clientHeight >= main.scrollHeight - 1) {
           return stopAutoScroll();
         }
@@ -4878,6 +5574,42 @@ ${ayat.teksArab}
         }
       }, 30);
     });
+
+    /* Tahan / sentuh layar Al-Qur'an untuk jeda sementara auto-scroll */
+    const quranDetailViewEl = document.getElementById('quran-detail-view');
+    const isInsideQuranStickyBar = (target) => Boolean(target?.closest?.('.quran-sticky-bar'));
+
+    quranDetailViewEl?.addEventListener('touchstart', (e) => {
+      if (isInsideQuranStickyBar(e.target)) return;
+      pauseAutoScrollForTouch();
+    }, { passive: true });
+
+    quranDetailViewEl?.addEventListener('touchmove', (e) => {
+      if (isInsideQuranStickyBar(e.target)) return;
+      pauseAutoScrollForTouch();
+    }, { passive: true });
+
+    const handleQuranTouchRelease = (e) => {
+      if (!isAutoScrollPausedByTouch) return;
+      if (e.touches && e.touches.length > 0) return;
+      scheduleAutoScrollResume(250);
+    };
+    window.addEventListener('touchend', handleQuranTouchRelease, { passive: true });
+    window.addEventListener('touchcancel', handleQuranTouchRelease, { passive: true });
+
+    quranDetailViewEl?.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (isInsideQuranStickyBar(e.target)) return;
+      isQuranMouseDown = true;
+      pauseAutoScrollForTouch();
+    });
+    const handleQuranMouseRelease = () => {
+      if (!isQuranMouseDown) return;
+      isQuranMouseDown = false;
+      scheduleAutoScrollResume(250);
+    };
+    window.addEventListener('pointerup', handleQuranMouseRelease);
+    window.addEventListener('pointercancel', handleQuranMouseRelease);
     loadSurahs();
 
     /* === PERSIAPAN RAMADHAN: DASHBOARD LENGKAP + AUTO-UPDATE TANGGAL === */
@@ -5957,6 +6689,9 @@ ${ayat.teksArab}
     const settingsModal = document.getElementById('settings-modal');
     const toggleQuoteAutoBtn = document.getElementById('toggle-quote-auto');
     const settingsScrollLevelEl = document.getElementById('settings-scroll-level');
+    const toggleHeroImagesBtn = document.getElementById('toggle-hero-images');
+    const selectHeroIntervalEl = document.getElementById('select-hero-interval');
+    const toggleHeroMoodBtn = document.getElementById('toggle-hero-mood');
 
     function syncSettingsUI() {
       if (toggleQuoteAutoBtn) {
@@ -5967,7 +6702,48 @@ ${ayat.teksArab}
       if (settingsScrollLevelEl) {
         settingsScrollLevelEl.textContent = `Level ${scrollSpeedLevel}/5`;
       }
+      if (toggleHeroImagesBtn && window.heroSliderControl) {
+        const visible = window.heroSliderControl.getImagesVisible();
+        toggleHeroImagesBtn.textContent = visible ? 'Tampil' : 'Tersembunyi';
+        toggleHeroImagesBtn.style.background = visible ? 'var(--sage)' : 'var(--surface-soft)';
+        toggleHeroImagesBtn.style.color = visible ? '#FFFFFF' : 'var(--text-primary)';
+      }
+      if (selectHeroIntervalEl && window.heroSliderControl) {
+        selectHeroIntervalEl.value = String(window.heroSliderControl.getIntervalMs());
+        selectHeroIntervalEl.disabled = !window.heroSliderControl.getImagesVisible();
+        selectHeroIntervalEl.style.opacity = selectHeroIntervalEl.disabled ? '0.5' : '1';
+      }
+      if (toggleHeroMoodBtn && window.heroSliderControl) {
+        const auto = window.heroSliderControl.getMoodAuto();
+        toggleHeroMoodBtn.textContent = auto ? 'Otomatis' : 'Standar';
+        toggleHeroMoodBtn.style.background = auto ? 'var(--sage)' : 'var(--surface-soft)';
+        toggleHeroMoodBtn.style.color = auto ? '#FFFFFF' : 'var(--text-primary)';
+        window.heroSliderControl.refreshAtmosphere();
+      }
     }
+
+    toggleHeroImagesBtn?.addEventListener('click', () => {
+      if (!window.heroSliderControl) return;
+      const next = !window.heroSliderControl.getImagesVisible();
+      window.heroSliderControl.setImagesVisible(next);
+      syncSettingsUI();
+      showToast(next ? 'Gambar masjid ditampilkan' : 'Gambar masjid disembunyikan');
+    });
+
+    selectHeroIntervalEl?.addEventListener('change', (e) => {
+      if (!window.heroSliderControl) return;
+      const ms = Number(e.target.value);
+      window.heroSliderControl.setIntervalMs(ms);
+      showToast(ms === 0 ? 'Auto-slide masjid dimatikan' : `Timer slide: ${ms / 1000} detik`);
+    });
+
+    toggleHeroMoodBtn?.addEventListener('click', () => {
+      if (!window.heroSliderControl) return;
+      const next = !window.heroSliderControl.getMoodAuto();
+      window.heroSliderControl.setMoodAuto(next);
+      syncSettingsUI();
+      showToast(next ? 'Suasana warna mengikuti waktu sholat' : 'Suasana warna standar');
+    });
 
     document.getElementById('btn-settings')?.addEventListener('click', () => {
       syncSettingsUI();
