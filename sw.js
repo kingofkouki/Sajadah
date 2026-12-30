@@ -1,9 +1,11 @@
-const CACHE_NAME = "sajadah-paper-art-v13";
+const CACHE_NAME = "sajadah-paper-art-v14";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
   "./mosque-1.jpg",
   "./mosque-2.jpg",
   "./mosque-3.jpg"
