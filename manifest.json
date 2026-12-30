@@ -7,7 +7,7 @@
   "display": "standalone",
   "background_color": "#F5F2EC",
   "theme_color": "#F5F2EC",
-  "orientation": "portrait",
+  "orientation": "any",
   "categories": ["lifestyle", "books"],
   "icons": [
     {

@@ -3240,6 +3240,69 @@
       cursor: pointer;
     }
 
+    .orientation-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .orientation-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .orientation-btn.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(78, 102, 82, 0.24);
+    }
+
+    .orientation-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    /* Optimasi responsif saat perangkat dalam mode Landscape berlayar pendek */
+    @media (orientation: landscape) and (max-height: 560px) {
+      .app-header {
+        padding: 7px 16px;
+      }
+
+      .app-main {
+        padding: 10px 16px 18px;
+      }
+
+      .hero-card {
+        min-height: 138px;
+        padding: 14px 16px;
+      }
+
+      .bottom-nav {
+        padding: 4px 10px max(6px, env(safe-area-inset-bottom));
+      }
+
+      .nav-btn {
+        padding: 7px 4px;
+      }
+
+      .settings-sheet {
+        padding: 14px 16px;
+        gap: 10px;
+      }
+    }
+
     .settings-btn-danger {
       width: 100%;
       padding: 10px 12px;
@@ -3996,7 +4059,7 @@
                 <div class="hero-main">
                   <span class="hero-greeting" id="hero-greeting">Assalamu'alaikum</span>
                   <h2>Sajadah</h2>
-                  <p>Kuatkan niat, jaga istiqamah, jadikan hari ini lebih dekat kepada-Nya.</p>
+                  <p>Kuatkan niat, jaga istiqamah—jadikan hari ini lebih dekat kepada-Nya.</p>
                 </div>
                 <div class="hero-clock-box hidden" id="hero-clock-layer" aria-live="polite">
                   <div class="hero-clock-time" id="hero-clock-time">--:--</div>
@@ -4174,7 +4237,7 @@
                 <span class="home-card-kicker" style="margin-bottom:2px;">Doa &amp; Dzikir</span>
                 <div class="muted small" style="margin:0;">Akses cepat kategori doa sehari-hari</div>
               </div>
-              <button class="chip-btn" type="button" data-tab-jump="doa"> → </button>
+              <button class="chip-btn" type="button" data-tab-jump="doa">Semua Doa →</button>
             </div>
             <div class="shortcut-chips" style="margin-top:0;">
               <button class="chip-btn" type="button" data-home-doa="fav">Favorit</button>
@@ -4871,6 +4934,21 @@
           <div class="muted small" id="settings-mood-status" style="margin-top:2px;">Aktif: Otomatis</div>
         </div>
         <button id="toggle-hero-mood" class="chip-btn" type="button">Otomatis</button>
+      </div>
+      <div class="settings-section-label">Tampilan &amp; Orientasi</div>
+      <div class="settings-row">
+        <div>
+          <span>Auto Portrait &amp; Landscape</span>
+          <div class="muted small" id="settings-orientation-status" style="margin-top:2px;">Mengikuti rotasi perangkat</div>
+        </div>
+        <button id="toggle-orientation-auto" class="chip-btn" type="button" aria-pressed="true">Aktif</button>
+      </div>
+      <div class="settings-row">
+        <span>Pilih Orientasi</span>
+        <div class="orientation-group" role="group" aria-label="Pilih orientasi layar">
+          <button id="btn-orient-portrait" class="orientation-btn" type="button" data-orient="portrait">Portrait</button>
+          <button id="btn-orient-landscape" class="orientation-btn" type="button" data-orient="landscape">Landscape</button>
+        </div>
       </div>
       <div class="settings-section-label">Aplikasi</div>
       <div class="settings-row">
@@ -7470,6 +7548,103 @@ ${ayat.teksArab}
     const toggleFullscreenBtn = document.getElementById('toggle-fullscreen-btn');
     const toggleFullscreenIcon = document.getElementById('toggle-fullscreen-icon');
     const toggleFullscreenLabel = document.getElementById('toggle-fullscreen-label');
+    const toggleOrientationAutoBtn = document.getElementById('toggle-orientation-auto');
+    const settingsOrientationStatusEl = document.getElementById('settings-orientation-status');
+    const btnOrientPortrait = document.getElementById('btn-orient-portrait');
+    const btnOrientLandscape = document.getElementById('btn-orient-landscape');
+
+    const ORIENTATION_KEY = 'sajadah_orientation_mode';
+    let orientationMode = localStorage.getItem(ORIENTATION_KEY) || 'auto';
+    if (!['auto', 'portrait', 'landscape'].includes(orientationMode)) orientationMode = 'auto';
+
+    function getCurrentViewportOrientation() {
+      return window.innerWidth > window.innerHeight ? 'landscape' : 'portrait';
+    }
+
+    function syncOrientationUI() {
+      const isAuto = orientationMode === 'auto';
+      const currentActual = getCurrentViewportOrientation() === 'landscape' ? 'Landscape' : 'Portrait';
+      if (toggleOrientationAutoBtn) {
+        toggleOrientationAutoBtn.textContent = isAuto ? 'Aktif' : 'Mati';
+        toggleOrientationAutoBtn.setAttribute('aria-pressed', String(isAuto));
+        toggleOrientationAutoBtn.style.background = isAuto ? 'var(--sage)' : 'var(--surface-soft)';
+        toggleOrientationAutoBtn.style.color = isAuto ? '#FFFFFF' : 'var(--text-primary)';
+      }
+      if (btnOrientPortrait) {
+        btnOrientPortrait.classList.toggle('active', orientationMode === 'portrait');
+        btnOrientPortrait.setAttribute('aria-pressed', String(orientationMode === 'portrait'));
+      }
+      if (btnOrientLandscape) {
+        btnOrientLandscape.classList.toggle('active', orientationMode === 'landscape');
+        btnOrientLandscape.setAttribute('aria-pressed', String(orientationMode === 'landscape'));
+      }
+      if (settingsOrientationStatusEl) {
+        if (isAuto) {
+          settingsOrientationStatusEl.textContent = `Otomatis • Saat ini: ${currentActual}`;
+        } else {
+          const targetLabel = orientationMode === 'landscape' ? 'Landscape' : 'Portrait';
+          settingsOrientationStatusEl.textContent = `Dipilih: ${targetLabel} • Saat ini: ${currentActual}`;
+        }
+      }
+    }
+
+    async function applyOrientationMode(mode, notify = false) {
+      orientationMode = ['auto', 'portrait', 'landscape'].includes(mode) ? mode : 'auto';
+      localStorage.setItem(ORIENTATION_KEY, orientationMode);
+      document.documentElement.setAttribute('data-orientation', orientationMode);
+      syncOrientationUI();
+
+      if (orientationMode === 'auto') {
+        try {
+          if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+            screen.orientation.unlock();
+          }
+        } catch {}
+        if (notify) showToast('Auto Portrait & Landscape aktif', 1800);
+        return;
+      }
+
+      const targetLabel = orientationMode === 'landscape' ? 'Landscape' : 'Portrait';
+      let locked = false;
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          await screen.orientation.lock(orientationMode);
+          locked = true;
+        }
+      } catch {}
+
+      syncOrientationUI();
+      if (notify) {
+        showToast(
+          locked
+            ? `Orientasi dikunci ke ${targetLabel}`
+            : `Mode ${targetLabel} dipilih (putar perangkat / aktifkan Layar Penuh untuk mengunci)`,
+          2600
+        );
+      }
+    }
+
+    applyOrientationMode(orientationMode, false);
+
+    toggleOrientationAutoBtn?.addEventListener('click', () => {
+      if (orientationMode === 'auto') {
+        applyOrientationMode(getCurrentViewportOrientation(), true);
+      } else {
+        applyOrientationMode('auto', true);
+      }
+    });
+
+    btnOrientPortrait?.addEventListener('click', () => applyOrientationMode('portrait', true));
+    btnOrientLandscape?.addEventListener('click', () => applyOrientationMode('landscape', true));
+
+    window.addEventListener('resize', () => {
+      if (settingsModal?.classList.contains('open')) syncOrientationUI();
+    });
+    if (screen.orientation && typeof screen.orientation.addEventListener === 'function') {
+      screen.orientation.addEventListener('change', () => {
+        if (settingsModal?.classList.contains('open')) syncOrientationUI();
+      });
+    }
 
     function syncSettingsUI() {
       if (toggleQuoteAutoBtn) {
@@ -7486,6 +7661,7 @@ ${ayat.teksArab}
       if (settingsScrollLevelEl) {
         settingsScrollLevelEl.textContent = `Level ${scrollSpeedLevel}/5`;
       }
+      syncOrientationUI();
       if (toggleHeroImagesBtn && window.heroSliderControl) {
         const visible = window.heroSliderControl.getImagesVisible();
         toggleHeroImagesBtn.textContent = visible ? 'Tampil' : 'Tersembunyi';
