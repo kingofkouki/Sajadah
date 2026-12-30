@@ -3349,6 +3349,64 @@
       background: var(--bg);
     }
 
+    /* === KARTU & TOMBOL DONASI (HALAMAN TENTANG) === */
+    .donate-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(176, 141, 87, 0.3);
+      background: linear-gradient(160deg, var(--surface) 0%, rgba(176, 141, 87, 0.08) 100%);
+    }
+
+    .donate-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sage) 0%, var(--gold) 55%, var(--sage-light) 100%);
+    }
+
+    [data-theme="dark"] .donate-card {
+      border-color: rgba(212, 175, 106, 0.28);
+      background: linear-gradient(160deg, var(--surface) 0%, rgba(212, 175, 106, 0.08) 100%);
+    }
+
+    .donate-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sage) 0%, #3d5240 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 14px rgba(78, 102, 82, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .donate-btn:hover {
+      box-shadow: 0 8px 18px rgba(78, 102, 82, 0.32);
+    }
+
+    .donate-btn:active {
+      transform: scale(0.98);
+    }
+
+    .donate-note {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     /* === DESKTOP SIDEBAR NAVIGASI (DEFAULT TERSEMBUNYI DI MOBILE) === */
     .desktop-sidebar {
       display: none;
@@ -4490,6 +4548,21 @@
 
         <!-- TAB: TENTANG -->
         <section class="tab-panel" id="tab-tentang">
+          <div class="card donate-card">
+            <h3>Dukung Pengembangan</h3>
+            <p class="muted" style="margin-top:6px;">Sajadah gratis dan bebas iklan. Jika aplikasi ini bermanfaat, dukungan sukarela Anda sangat berarti untuk pemeliharaan dan pengembangan fitur berikutnya.</p>
+            <a class="donate-btn" href="https://trakteer.id/zaky_wahyudiansah" target="_blank" rel="noopener noreferrer" aria-label="Dukung pengembangan Sajadah di Trakteer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                <line x1="6" y1="2" x2="6" y2="4"/>
+                <line x1="10" y1="2" x2="10" y2="4"/>
+                <line x1="14" y1="2" x2="14" y2="4"/>
+              </svg>
+              <span>Traktir Kopi di Trakteer</span>
+            </a>
+            <div class="donate-note">100% sukarela — khusus untuk biaya pemeliharaan &amp; pengembangan aplikasi.</div>
+          </div>
           <div class="card">
             <h3>Dibuat Oleh</h3>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px;">

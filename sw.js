@@ -1,4 +1,4 @@
-const CACHE_NAME = "sajadah-paper-art-v14";
+const CACHE_NAME = "sajadah-paper-art-v16";
 const ASSETS = [
   "./",
   "./index.html",
